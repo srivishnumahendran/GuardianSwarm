@@ -192,8 +192,9 @@ PyBullet 3.2.7 does not build on current macOS, so the simulator runs only in th
 | Container | `bash scripts/verify_docker.sh` | Non-root, read-only, no weights or research packages, subpath-only routing, 404s, 405s, headers, restart, health check |
 | Resources | `python3 scripts/measure_container.py guardianswarm:<tag>` | Start-up time, idle and peak memory, throughput and latency under load |
 
-Continuous integration runs all of them on every push. The weights are not in the repository, so the two
-checks that hash weight files report themselves as skipped.
+Continuous integration runs all of them on every push. The weights are not in the repository, so CI leaves out
+the tests that need them (`tests/test_checkpoints.py` and the weight-hash checks) and says so; they run locally
+wherever the weights are present.
 
 ## Deployment
 
