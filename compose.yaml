@@ -1,0 +1,21 @@
+# Local production-like stack:  docker compose up --build   ->  http://127.0.0.1:8600/guardianswarm/
+name: guardianswarm
+services:
+  studio:
+    build:
+      context: .
+      dockerfile: docker/studio.Dockerfile
+      args: { GS_REVISION: "${GS_REVISION:-local}" }
+    image: guardianswarm:local
+    platform: linux/amd64
+    ports: ["127.0.0.1:${GS_PORT:-8600}:8600"]
+    environment: { GS_RATE_PER_MINUTE: "${GS_RATE_PER_MINUTE:-240}" }
+    restart: unless-stopped
+    read_only: true
+    tmpfs: ["/tmp:size=8m"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 160m
+    cpus: 0.5
+    pids_limit: 64
+    logging: { driver: json-file, options: { max-size: "5m", max-file: "2" } }
