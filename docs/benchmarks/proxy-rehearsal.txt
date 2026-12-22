@@ -1,0 +1,19 @@
+Valid configuration
+app healthy after 7 s
+PASS /tracelens/ 200
+PASS /careeros/ 200
+PASS / 302
+PASS /guardianswarm 308
+PASS /guardianswarm/ 200
+PASS /guardianswarm/replay 200
+PASS /guardianswarm/api/ready 200
+PASS /guardianswarm/nope 404
+PASS /other 404
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'
+via: 1.1 Caddy
+x-frame-options: DENY
+400 requests, each with a different forged X-Forwarded-For (all 200 would mean the header is trusted):
+  83 200
+ 317 429
+another client is unaffected: HTTP/1.1 200 OK
+neighbour during the limit: 200

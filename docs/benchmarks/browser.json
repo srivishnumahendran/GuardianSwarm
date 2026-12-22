@@ -1,0 +1,56 @@
+{
+ "browser": "Chromium 161.0.8219.4 headless, software WebGL",
+ "viewport": "1440x900",
+ "pages": [
+  {
+   "page": "/",
+   "load_ms": 1525,
+   "requests": 16,
+   "transferred_kb": 430,
+   "js_heap_mib": 10
+  },
+  {
+   "page": "/replay",
+   "load_ms": 1053,
+   "requests": 18,
+   "transferred_kb": 432,
+   "js_heap_mib": 17,
+   "frames_per_second_software_gl": 6
+  },
+  {
+   "page": "/analytics",
+   "load_ms": 1083,
+   "requests": 16,
+   "transferred_kb": 212,
+   "js_heap_mib": 5
+  },
+  {
+   "page": "/evaluation",
+   "load_ms": 992,
+   "requests": 10,
+   "transferred_kb": 162,
+   "js_heap_mib": 3
+  },
+  {
+   "page": "/models",
+   "load_ms": 1010,
+   "requests": 9,
+   "transferred_kb": 176,
+   "js_heap_mib": 3
+  },
+  {
+   "page": "/lab?tab=play",
+   "load_ms": 1170,
+   "requests": 13,
+   "transferred_kb": 223,
+   "js_heap_mib": 3
+  },
+  {
+   "page": "/methodology",
+   "load_ms": 1032,
+   "requests": 13,
+   "transferred_kb": 178,
+   "js_heap_mib": 3
+  }
+ ]
+}

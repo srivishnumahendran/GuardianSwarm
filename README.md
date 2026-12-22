@@ -96,7 +96,7 @@ flowchart LR
     logs & roll & lab --> build["pipeline/build_data.py"]
   end
   build --> data["data/studio/<br/>JSON + CSV, ~2 MB"]
-  subgraph image["Production image guardianswarm (214 MB)"]
+  subgraph image["Production image guardianswarm (218 MB)"]
     api["FastAPI, read-only<br/>server/app.py"]
     spa["React + three.js<br/>web/dist"]
   end
@@ -202,7 +202,9 @@ are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 - Container runs as a non-root user with a read-only filesystem, no Linux capabilities, `no-new-privileges`, and
   limits of 160 MB of memory, half a CPU and 64 processes.
 - Dependencies are pinned with hashes. `npm audit` and `pip-audit` run in CI.
-- Research tools hash-check each checkpoint and scan its pickle for code-executing imports before loading it. The public app never loads one.
+- Research tools hash-check each checkpoint, scan its pickle for code-executing imports, then load it with PyTorch's
+  restricted unpickler (`weights_only=True`). Only trusted weights should be loaded, in the research container. The
+  public app never loads one.
 
 ## Limitations
 

@@ -82,6 +82,7 @@ docker run --rm --platform linux/amd64 --network none -v "$PWD:/work" guardiansw
   python -m pipeline.inspect_checkpoints        # refuses any file whose hash is not in PACKAGE_MANIFEST.json
 ```
 
-The research tools load weights with PyTorch's full unpickler (`weights_only=False`), which the original
-training code needs. The hash check and scan lower the risk but do not make it safe: only load weights you
-trust, in the isolated research container, never in the public image.
+The research tools load weights with PyTorch's restricted unpickler (`weights_only=True`, plus plain NumPy
+arrays), after the hash check and scan. Resuming training (`train.py`) still uses the full unpickler. None of this
+makes an untrusted file safe: only load weights you trust, in the isolated research container, never in the
+public image.

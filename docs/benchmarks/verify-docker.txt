@@ -1,0 +1,18 @@
+image sha256:74333d909a8a81ed7cac556c4ee3f7ea4b5ecd8679e91212a5ed517aa39eb24f  218 MB
+PASS: image is 218 MB
+PASS: ready after 3.4 s with 160 MB, half a CPU, read-only root and no capabilities
+PASS: runs as uid 10001
+PASS: application files are read-only
+PASS: no weights, secrets, PyTorch or simulator in the image
+PASS: health reports revision 90ce7a1f3c6b
+PASS: every linked asset loads from /guardianswarm/
+PASS: all pages and collections load directly
+PASS: nothing is served outside /guardianswarm/
+PASS: unknown and traversal paths are 404
+PASS: read-only: other methods are 405
+PASS: security headers present, server header absent
+PASS: comes back after a restart
+PASS: Docker health check passes
+PASS: no errors in the log
+15 checks passed
+Release guardianswarm:90ce7a1f3c6b saved to outputs/release

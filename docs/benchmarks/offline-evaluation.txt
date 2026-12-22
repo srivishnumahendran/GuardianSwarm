@@ -1,0 +1,23 @@
+Offline evaluation, bounded sample (2026-12-22): research image guardianswarm-research:local (3.68 GB), --cpus 1, --network none
+Command: python -m pipeline.rollouts --policies mappo_v3_shared_team_v4_dagger_12k_best --scenarios standard --episodes 3 --record 0 --workers 1
+Result: 1/1 shards, 3 episodes, 36 s (39 s including container start)
+docker stats samples (memory, CPU), about every 2 s:
+84.11MiB / 7.75GiB 89.04%
+388.1MiB / 7.75GiB 73.33%
+505.5MiB / 7.75GiB 68.64%
+764.6MiB / 7.75GiB 73.78%
+792.4MiB / 7.75GiB 100.14%
+798.4MiB / 7.75GiB 100.01%
+798.6MiB / 7.75GiB 99.80%
+801.5MiB / 7.75GiB 100.15%
+801.8MiB / 7.75GiB 100.14%
+801.8MiB / 7.75GiB 100.82%
+802MiB / 7.75GiB 100.07%
+802MiB / 7.75GiB 100.00%
+802MiB / 7.75GiB 100.05%
+802MiB / 7.75GiB 101.18%
+802MiB / 7.75GiB 100.12%
+802MiB / 7.75GiB 98.20%
+0B / 0B 0.00%
+
+Full evaluation (results/holdout_v2/rollouts.log): 144/144 shards, 720 episodes, 3803 s, 6 workers

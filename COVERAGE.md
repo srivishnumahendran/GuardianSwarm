@@ -35,7 +35,7 @@ How the studio's requirements map to the code. Status: **Done**, **Partial** (wh
 | Training curves from original logs, run selection, smoothing, zoom, table view | Done | `pages/Analytics.tsx`, `components/LineChart.tsx` |
 | Configuration comparison | Done | `ConfigTable`, differences highlighted |
 | Held-out evaluation with baselines and intervals | Done | `pages/Evaluation.tsx`, `pipeline/rollouts.py` |
-| Earlier recorded evaluations, hybrid results labelled | Done | Evaluation "Earlier team evaluations" |
+| Earlier recorded evaluations, hybrid results labelled | Done | Evaluation "Earlier recorded evaluations" |
 | Model registry without public weights or uploads | Done | `pages/Models.tsx`. e2e checks no `.pt` links |
 | CSV downloads | Done | `/api/export/*.csv` |
 
@@ -58,6 +58,9 @@ How the studio's requirements map to the code. Status: **Done**, **Partial** (wh
 | Security limits | Done | Rate limit, size limits, CSP, read-only container, capability drop |
 | Docker, Compose, health check, restart policy, logging, limits | Done | `docker/studio.Dockerfile`, `compose.yaml`, `deploy/shared-host/compose.yaml` |
 | Served under `/guardianswarm/` | Done | Build-time base path. Container and Caddy rehearsal |
-| CI | Done (written) | `.github/workflows/ci.yml`. Not run on GitHub yet: no remote exists |
+| CI | Done (written; jobs run locally) | `.github/workflows/ci.yml`. Not run on GitHub yet: no remote exists |
 | Deployment scripts, verification, rollback | Done | `deploy/shared-host/`, `scripts/verify_*.sh`, `docs/DEPLOYMENT.md` |
-| Production deployment | Not done | Needs the owner's approval, and publication permission (docs/PUBLICATION.md) |
+| Production deployment | Deferred by user request | Package ready and rehearsed locally; no server changed (`docs/DEPLOYMENT.md`) |
+| Resource measurements | Done | `docs/RESOURCE_REQUIREMENTS.md`, `docs/benchmarks/`; contribution file for the shared register written outside the repo |
+| Reproduction of recorded results | Done, with differences explained | EVIDENCE §4, Methodology "Reproduction check" |
+| GitHub repository | Not done | Needs the owner to create the private repository and authenticate (see BUILD_STATUS.md) |

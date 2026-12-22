@@ -16,10 +16,15 @@ repeated. Dates are 2026-12-21 and 2026-12-22.
   byte-identical: `optiona_dagger_round3_best_actor.pt` = `optiona_dagger_pilot_71_best_actor.pt`,
   `optiona_dagger_round3_bootstrap_actor.pt` = `optiona_dagger_bootstrap_mappo_actor.pt`, and
   `optiona_original_bc_actor.pt` = `v8_pursuit_teacher_actor_seed11.pt`. The registry shows this.
-- **Safe to load:** the original loaders use `torch.load(weights_only=False)`, which can run code from a malicious
-  file. The studio's research tools check each file's SHA-256 against the package records, then `pipeline/pickle_scan.py` reads
-  the pickle's opcodes without unpickling and refuses any import outside tensors, storages, `OrderedDict`, NumPy
-  arrays and `_codecs.encode`. All 20 files pass (`python -m pipeline.pickle_scan checkpoints/*.pt archive/checkpoints/*.pt`).
+- **Safe to load:** the original loader used `torch.load(weights_only=False)`, which can run code from a malicious
+  file. All 20 checkpoints also load with PyTorch's restricted unpickler (`weights_only=True`) once plain NumPy
+  arrays are allowed, and the results are identical (checkpoint metadata, and a re-run evaluation shard byte for
+  byte). So `swarm.evaluation.load_policy` and the studio's tools (`pipeline/safe_load.py`) now use the restricted
+  unpickler. Before that, the studio's tools check each file's SHA-256 against the package records, and
+  `pipeline/pickle_scan.py` follows the pickle's opcodes, stack and memo without unpickling and refuses any import
+  outside tensors, storages, `OrderedDict`, numeric NumPy arrays and `_codecs.encode`. All 20 files pass
+  (`python -m pipeline.pickle_scan checkpoints/*.pt archive/checkpoints/*.pt`). Training resume in `train.py` still
+  uses the full unpickler for its own `latest.pt` files, which hold optimiser state and were not available to test.
   The public app never loads a checkpoint.
 - **Compatibility:** all 9 primary checkpoints pass the project's observation-signature check.
 - **No replays existed.** Every replay in the studio was generated for the studio and is labelled "Simulated".
@@ -70,7 +75,7 @@ Methodology page and in the README.
   learned policy in all four scenarios. `tests_studio/test_data.py::test_written_claims_hold` checks the sentences
   the app states as fixed text.
 - **Safety filter:** interventions per episode divided by three defenders × decisions: about 51% for IPPO 250k,
-  48–54% for MANSAC 250k, 23% for MAPPO v1, under 10% for the 12k policies and 0.1% for pursuit.
+  47–53% for MANSAC 250k, 23% for MAPPO v1, under 10% for the 12k policies and 0.1% for pursuit.
 - **Consistency with archived results:** IPPO v3 12k intercepted 24 of 90 (27%) in the archived learned-only
   evaluation (seeds 69,001+); here it intercepts 31% in the standard scenario. MANSAC v3 12k caught none in both.
 
@@ -94,8 +99,66 @@ evaluated with an earlier `env.py` that is not in the package.
 
 ## 5. Tests
 
-<!-- tests -->
+All run on 2026-12-22 against the real data, on commit `90ce7a1` (server tests after the dependency upgrade).
+
+| Suite | Command | Result |
+|---|---|---|
+| Original research tests | `pytest tests` in the research image, read-only mount, no network | 69 passed |
+| Server, data, lab and checkpoint-scan tests | `pytest tests_studio` | 99 passed (includes the hash checks, because the weights are present locally) |
+| Web unit tests | `npm test` (Vitest) | 37 passed |
+| Type check | `tsc -b` | No errors |
+| End-to-end, desktop and phone, both themes | Playwright against the release container `guardianswarm:90ce7a1f3c6b` | 55 passed |
+| Same, against the local preview server | Playwright | 55 passed |
+| Dependency audit | `npm audit --omit=dev`; `pip-audit --require-hashes -r requirements-server.lock.txt` | 0 vulnerabilities after the upgrade below |
+
+The end-to-end suite covers: every page in both themes on desktop and a 390 px phone with axe (WCAG 2.2 AA),
+no horizontal scrolling, no console errors and no requests outside `/guardianswarm/`; replay playback, the
+timeline, jumping to events, chart-to-scene synchronisation, side-by-side comparison, bookmarks, PNG, CSV and
+JSON exports, the plan view without WebGL, failed-request recovery, analytics, the model registry (no weight
+links) and the lab.
+
+**Dependency fix.** `pip-audit` found published advisories against Starlette 0.50.0, pulled in by FastAPI
+0.121.3. Four concern features the app does not use (form parsing, `HTTPEndpoint`, Windows static files); two
+concern how `request.url` is rebuilt from the Host header and path, which could apply. FastAPI was upgraded to
+0.168.4 (Starlette 1.11.2, uvicorn 0.58.0); all suites above were rerun afterwards.
+
+**Not tested:** real phones and GPUs, a real screen reader (accessibility was checked with axe's rules and keyboard
+tests only), and browsers other than Chromium.
 
 ## 6. Container and deployment rehearsal
 
-<!-- container -->
+Release image `guardianswarm:90ce7a1f3c6b` (`sha256:74333d909a8a…`), 218 MB, built from a committed tree by
+`scripts/verify_docker.sh`. 15 checks passed: size, ready in 3.4 s under the production limits, non-root user,
+read-only application files, no weights, secrets, PyTorch or simulator in the image, revision reported by the
+health endpoint, every asset loaded from `/guardianswarm/`, nothing served outside it, 404 for unknown and
+traversal paths, 405 for writes, security headers present and server header absent, recovery after a restart,
+Docker health check, and a clean log. Output: [docs/benchmarks/verify-docker.txt](docs/benchmarks/verify-docker.txt).
+
+**Proxy rehearsal** (local only). The shared Caddy configuration, copied read-only from the server earlier and
+rendered with the GuardianSwarm route, was run locally with stand-ins for the other two apps:
+
+- `caddy validate` passes;
+- `/tracelens/` and `/careeros/` still answer;
+- `/guardianswarm` redirects to `/guardianswarm/`, the pages and API answer, and unknown paths are 404;
+- the app's CSP reaches the browser and the server header is hidden;
+- 400 rapid requests, each with a different forged `X-Forwarded-For`, were still limited (83 served, 317 × 429),
+  so the client cannot choose its own rate-limit key;
+- a second client and the neighbouring app stayed unaffected.
+
+Output: [docs/benchmarks/proxy-rehearsal.txt](docs/benchmarks/proxy-rehearsal.txt). Nothing was changed on the
+server. **Deployment is deferred by the owner.**
+
+**Resources:** see [docs/RESOURCE_REQUIREMENTS.md](docs/RESOURCE_REQUIREMENTS.md). Briefly: 38 MiB idle, 53 MiB
+peak at 64 clients, CPU-bound at its 0.5 CPU limit (207–228 requests a second), with load shed by HTTP 503
+rather than a crash.
+
+**Security limits that remain:**
+
+- Checkpoints are still pickles. The restricted unpickler, hash checks and opcode scan narrow the risk a great
+  deal, but a flaw in PyTorch's unpickler or NumPy could still be exploited by a crafted file, and `train.py`'s
+  resume path uses the full unpickler. Use only trusted weights, in the isolated research container. The public
+  image contains no PyTorch and cannot load a checkpoint. Converting the weights to `safetensors` would remove
+  pickles entirely; it changes the original files, so it awaits the contributors' agreement.
+- `style-src` allows `'unsafe-inline'`, so injected styles are not blocked; scripts are limited to `'self'`.
+- Rate limiting is in-process, so it resets on restart and is not shared between replicas (there is one).
+- `FORWARDED_ALLOW_IPS=*` is safe only while the port stays unpublished behind Caddy.

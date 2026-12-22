@@ -17,6 +17,10 @@ Ideas that would strengthen the research or the app. None of them is claimed as 
 1. Policy saliency: which of the 86 inputs moved an action. Needs the network's activations saved during a rollout.
 2. Side-by-side replays for the lab policies.
 3. Keyboard control of the 3D camera.
+4. Re-run the IPPO validation on a T4 GPU to confirm that the 0.1606 vs 0.1333 difference is device drift.
+5. Tighten the CSP's `style-src` to drop `'unsafe-inline'`.
+6. A safer weight format (state dicts in `safetensors`) for the research tools, so checkpoints never need
+   unpickling. Needs the original contributors' agreement, since it changes their files.
 
 ## Skills to deepen
 
