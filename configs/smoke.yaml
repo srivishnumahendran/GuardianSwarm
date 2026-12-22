@@ -1,0 +1,31 @@
+# Pipeline validation only. Never use these runs as research results.
+env:
+  max_steps: 64
+  weather: clear
+train:
+  total_steps: 256
+  num_envs: 2
+  parallel_envs: true
+  rollout_steps: 32
+  ppo_epochs: 2
+  minibatch_size: 32
+  hidden: 64
+  lr: 0.0003
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip: 0.2
+  target_kl: 0.03
+  entropy_coef: 0.01
+  value_coef: 0.5
+  max_grad_norm: 0.5
+  warmup_steps: 32
+  batch_size: 32
+  replay_capacity: 1024
+  sac_collect_steps: 8
+  sac_updates_per_collect: 1
+  alpha: 0.2
+  tau: 0.005
+  eval_interval: 256
+  validation_episodes: 1
+  save_interval: 128
+  torch_threads: 1

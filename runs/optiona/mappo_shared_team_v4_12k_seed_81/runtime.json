@@ -1,0 +1,10 @@
+{
+  "python": "3.12.14 (main, Sep  2 2026, 23:27:36) [GCC 15.3.0]",
+  "platform": "Linux-6.12.110-135.202.amzn2023.x86_64-x86_64-with-glibc2.39",
+  "torch": "2.8.0",
+  "device": "cuda",
+  "cuda": "12.9",
+  "gpu": "Tesla T4",
+  "seed": 81,
+  "algorithm": "mappo"
+}

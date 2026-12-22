@@ -1,0 +1,22 @@
+# Matches the environment saved with the imported 250k V8 checkpoints.
+# This file is for evaluation only; it is not a training preset.
+env:
+  max_steps: 700
+  control_repeat: 6
+  num_attackers: 3
+  weather: random
+  behavior: direct
+  spawn_mode: south
+  spawn_jitter: 6.0
+  detection_range: 65.0
+  full_observation: false
+  shaping_scale: 0.12
+  reward_version: v4
+  attacker_speed: 5.0
+  defender_speed: 8.0
+  vertical_speed: 3.0
+  safety_filter: true
+  intercept_radius: 3.0
+  target_radius: 4.0
+  detailed_visuals: false
+train: {}

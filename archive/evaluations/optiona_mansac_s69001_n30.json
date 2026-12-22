@@ -1,0 +1,224 @@
+{
+  "label": "optiona_mansac",
+  "checkpoint": "runs/comparison_mansac_s11_t12288/best.pt",
+  "mode": "learned",
+  "seed_start": 69001,
+  "episodes": 30,
+  "captures": 0,
+  "intruders": 90,
+  "rate": 0.0,
+  "weighted_protection": 0.0,
+  "safety_per_episode": 122.06666666666666,
+  "episodes_detail": [
+    {
+      "seed": 69001,
+      "interceptions": 0,
+      "weighted_protection": 0.0,
+      "safety_interventions": 372.0,
+      "defender_failures": 0.0
+    },
+    {
+      "seed": 69002,
+      "interceptions": 0,
+      "weighted_protection": 0.0,
+      "safety_interventions": 0.0,
+      "defender_failures": 0.0
+    },
+    {
+      "seed": 69003,
+      "interceptions": 0,
+      "weighted_protection": 0.0,
+      "safety_interventions": 81.0,
+      "defender_failures": 0.0
+    },
+    {
+      "seed": 69004,
+      "interceptions": 0,
+      "weighted_protection": 0.0,
+      "safety_interventions": 400.0,
+      "defender_failures": 0.0
+    },
+    {
+      "seed": 69005,
+      "interceptions": 0,
+      "weighted_protection": 0.0,
+      "safety_interventions": 177.0,
+      "defender_failures": 0.0
+    },
+    {
+      "seed": 69006,
+      "interceptions": 0,
+      "weighted_protection": 0.0,
+      "safety_interventions": 336.0,
+      "defender_failures": 0.0
+    },
+    {
+      "seed": 69007,
+      "interceptions": 0,
+      "weighted_protection": 0.0,
+      "safety_interventions": 0.0,
+      "defender_failures": 0.0
+    },
+    {
+      "seed": 69008,
+      "interceptions": 0,
+      "weighted_protection": 0.0,
+      "safety_interventions": 0.0,
+      "defender_failures": 0.0
+    },
+    {
+      "seed": 69009,
+      "interceptions": 0,
+      "weighted_protection": 0.0,
+      "safety_interventions": 0.0,
+      "defender_failures": 0.0
+    },
+    {
+      "seed": 69010,
+      "interceptions": 0,
+      "weighted_protection": 0.0,
+      "safety_interventions": 21.0,
+      "defender_failures": 0.0
+    },
+    {
+      "seed": 69011,
+      "interceptions": 0,
+      "weighted_protection": 0.0,
+      "safety_interventions": 0.0,
+      "defender_failures": 0.0
+    },
+    {
+      "seed": 69012,
+      "interceptions": 0,
+      "weighted_protection": 0.0,
+      "safety_interventions": 208.0,
+      "defender_failures": 0.0
+    },
+    {
+      "seed": 69013,
+      "interceptions": 0,
+      "weighted_protection": 0.0,
+      "safety_interventions": 0.0,
+      "defender_failures": 0.0
+    },
+    {
+      "seed": 69014,
+      "interceptions": 0,
+      "weighted_protection": 0.0,
+      "safety_interventions": 95.0,
+      "defender_failures": 0.0
+    },
+    {
+      "seed": 69015,
+      "interceptions": 0,
+      "weighted_protection": 0.0,
+      "safety_interventions": 8.0,
+      "defender_failures": 0.0
+    },
+    {
+      "seed": 69016,
+      "interceptions": 0,
+      "weighted_protection": 0.0,
+      "safety_interventions": 0.0,
+      "defender_failures": 0.0
+    },
+    {
+      "seed": 69017,
+      "interceptions": 0,
+      "weighted_protection": 0.0,
+      "safety_interventions": 25.0,
+      "defender_failures": 0.0
+    },
+    {
+      "seed": 69018,
+      "interceptions": 0,
+      "weighted_protection": 0.0,
+      "safety_interventions": 0.0,
+      "defender_failures": 0.0
+    },
+    {
+      "seed": 69019,
+      "interceptions": 0,
+      "weighted_protection": 0.0,
+      "safety_interventions": 259.0,
+      "defender_failures": 0.0
+    },
+    {
+      "seed": 69020,
+      "interceptions": 0,
+      "weighted_protection": 0.0,
+      "safety_interventions": 0.0,
+      "defender_failures": 0.0
+    },
+    {
+      "seed": 69021,
+      "interceptions": 0,
+      "weighted_protection": 0.0,
+      "safety_interventions": 234.0,
+      "defender_failures": 0.0
+    },
+    {
+      "seed": 69022,
+      "interceptions": 0,
+      "weighted_protection": 0.0,
+      "safety_interventions": 86.0,
+      "defender_failures": 0.0
+    },
+    {
+      "seed": 69023,
+      "interceptions": 0,
+      "weighted_protection": 0.0,
+      "safety_interventions": 111.0,
+      "defender_failures": 0.0
+    },
+    {
+      "seed": 69024,
+      "interceptions": 0,
+      "weighted_protection": 0.0,
+      "safety_interventions": 175.0,
+      "defender_failures": 0.0
+    },
+    {
+      "seed": 69025,
+      "interceptions": 0,
+      "weighted_protection": 0.0,
+      "safety_interventions": 53.0,
+      "defender_failures": 0.0
+    },
+    {
+      "seed": 69026,
+      "interceptions": 0,
+      "weighted_protection": 0.0,
+      "safety_interventions": 16.0,
+      "defender_failures": 0.0
+    },
+    {
+      "seed": 69027,
+      "interceptions": 0,
+      "weighted_protection": 0.0,
+      "safety_interventions": 92.0,
+      "defender_failures": 0.0
+    },
+    {
+      "seed": 69028,
+      "interceptions": 0,
+      "weighted_protection": 0.0,
+      "safety_interventions": 433.0,
+      "defender_failures": 0.0
+    },
+    {
+      "seed": 69029,
+      "interceptions": 0,
+      "weighted_protection": 0.0,
+      "safety_interventions": 336.0,
+      "defender_failures": 0.0
+    },
+    {
+      "seed": 69030,
+      "interceptions": 0,
+      "weighted_protection": 0.0,
+      "safety_interventions": 144.0,
+      "defender_failures": 0.0
+    }
+  ]
+}

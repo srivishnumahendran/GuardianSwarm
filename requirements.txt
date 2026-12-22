@@ -1,0 +1,18 @@
+# Linux x86_64, Python 3.10-3.12. Torch is installed/reused separately by setup.
+numpy==1.26.4
+scipy==1.15.3
+numba==0.61.2
+PyFlyt==0.29.0
+pybullet==3.2.7
+gymnasium==1.0.0
+pettingzoo==1.24.3
+matplotlib==3.10.3
+pandas==2.2.3
+pyarrow==19.0.1
+altair==5.4.1
+plotly==6.1.2
+streamlit==1.45.1
+imageio==2.37.0
+imageio-ffmpeg==0.6.0
+PyYAML==6.0.2
+pytest==8.3.5

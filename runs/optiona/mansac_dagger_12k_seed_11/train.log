@@ -1,0 +1,398 @@
+mansac: all three actors initialized from DAgger mean weights
+pybullet build time: Jan 29 2025 23:16:28
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+CURRICULUM initial stage=full; validation uses full environment
+{"step": 32, "updates": 0, "elapsed_seconds": 5.082511313259602, "training_stage_at_step": "full", "steps_per_second": 6.296100102426967}
+MANSAC |------------------------------|   0.3% | 32/12,288 steps | elapsed 00:00:05 | ETA 00:32:29 | 6.3 steps/s
+{"step": 64, "updates": 0, "elapsed_seconds": 5.36152808368206, "training_stage_at_step": "full", "steps_per_second": 11.936895415093607}
+MANSAC |------------------------------|   0.5% | 64/12,288 steps | elapsed 00:00:05 | ETA 00:17:05 | 11.9 steps/s
+{"step": 96, "updates": 0, "elapsed_seconds": 5.637568332254887, "training_stage_at_step": "full", "steps_per_second": 17.02861842946432}
+MANSAC |------------------------------|   0.8% | 96/12,288 steps | elapsed 00:00:05 | ETA 00:11:56 | 17.0 steps/s
+{"step": 128, "updates": 0, "elapsed_seconds": 5.910365343093872, "training_stage_at_step": "full", "steps_per_second": 21.656867650248575}
+MANSAC |------------------------------|   1.0% | 128/12,288 steps | elapsed 00:00:05 | ETA 00:09:21 | 21.6 steps/s
+{"step": 160, "updates": 0, "elapsed_seconds": 6.183895990252495, "training_stage_at_step": "full", "steps_per_second": 25.873656389467676}
+MANSAC |------------------------------|   1.3% | 160/12,288 steps | elapsed 00:00:06 | ETA 00:07:48 | 25.9 steps/s
+{"step": 192, "updates": 0, "elapsed_seconds": 6.45749145001173, "training_stage_at_step": "full", "steps_per_second": 29.732908124818536}
+MANSAC |------------------------------|   1.6% | 192/12,288 steps | elapsed 00:00:06 | ETA 00:06:46 | 29.7 steps/s
+{"step": 224, "updates": 0, "elapsed_seconds": 6.731024116277695, "training_stage_at_step": "full", "steps_per_second": 33.27873977725007}
+MANSAC |------------------------------|   1.8% | 224/12,288 steps | elapsed 00:00:06 | ETA 00:06:02 | 33.3 steps/s
+{"step": 256, "updates": 0, "elapsed_seconds": 7.005770727992058, "training_stage_at_step": "full", "steps_per_second": 36.541304296061774}
+MANSAC |------------------------------|   2.1% | 256/12,288 steps | elapsed 00:00:07 | ETA 00:05:29 | 36.5 steps/s
+{"step": 288, "updates": 0, "elapsed_seconds": 7.2795587703585625, "training_stage_at_step": "full", "steps_per_second": 39.56283740337386}
+MANSAC |------------------------------|   2.3% | 288/12,288 steps | elapsed 00:00:07 | ETA 00:05:03 | 39.5 steps/s
+{"step": 320, "updates": 0, "elapsed_seconds": 7.555567748844624, "training_stage_at_step": "full", "steps_per_second": 42.35287282665601}
+MANSAC |------------------------------|   2.6% | 320/12,288 steps | elapsed 00:00:07 | ETA 00:04:42 | 42.3 steps/s
+{"step": 352, "updates": 0, "elapsed_seconds": 7.82979341596365, "training_stage_at_step": "full", "steps_per_second": 44.956486244238626}
+MANSAC |------------------------------|   2.9% | 352/12,288 steps | elapsed 00:00:07 | ETA 00:04:25 | 44.9 steps/s
+{"step": 384, "updates": 0, "elapsed_seconds": 8.104932218790054, "training_stage_at_step": "full", "steps_per_second": 47.37855785021303}
+MANSAC |------------------------------|   3.1% | 384/12,288 steps | elapsed 00:00:08 | ETA 00:04:11 | 47.4 steps/s
+{"step": 416, "updates": 0, "elapsed_seconds": 8.381471447646618, "training_stage_at_step": "full", "steps_per_second": 49.63328964352746}
+MANSAC |#-----------------------------|   3.4% | 416/12,288 steps | elapsed 00:00:08 | ETA 00:03:59 | 49.6 steps/s
+{"step": 448, "updates": 0, "elapsed_seconds": 8.655634187161922, "training_stage_at_step": "full", "steps_per_second": 51.75819475648309}
+MANSAC |#-----------------------------|   3.6% | 448/12,288 steps | elapsed 00:00:08 | ETA 00:03:48 | 51.7 steps/s
+{"step": 480, "updates": 0, "elapsed_seconds": 8.930248349905014, "training_stage_at_step": "full", "steps_per_second": 53.74990495142338}
+MANSAC |#-----------------------------|   3.9% | 480/12,288 steps | elapsed 00:00:08 | ETA 00:03:39 | 53.7 steps/s
+{"step": 512, "updates": 0, "elapsed_seconds": 9.204254306852818, "training_stage_at_step": "full", "steps_per_second": 55.62645087052865}
+MANSAC |#-----------------------------|   4.2% | 512/12,288 steps | elapsed 00:00:09 | ETA 00:03:31 | 55.6 steps/s
+{"step": 544, "updates": 0, "elapsed_seconds": 9.478388972580433, "training_stage_at_step": "full", "steps_per_second": 57.3937197105659}
+MANSAC |#-----------------------------|   4.4% | 544/12,288 steps | elapsed 00:00:09 | ETA 00:03:24 | 57.4 steps/s
+{"step": 576, "updates": 0, "elapsed_seconds": 9.753119081258774, "training_stage_at_step": "full", "steps_per_second": 59.05803007233039}
+MANSAC |#-----------------------------|   4.7% | 576/12,288 steps | elapsed 00:00:09 | ETA 00:03:18 | 59.0 steps/s
+{"step": 608, "updates": 0, "elapsed_seconds": 10.027721494436264, "training_stage_at_step": "full", "steps_per_second": 60.631919258760824}
+MANSAC |#-----------------------------|   4.9% | 608/12,288 steps | elapsed 00:00:10 | ETA 00:03:12 | 60.6 steps/s
+{"step": 640, "updates": 0, "elapsed_seconds": 10.302728161215782, "training_stage_at_step": "full", "steps_per_second": 62.11946874510919}
+MANSAC |#-----------------------------|   5.2% | 640/12,288 steps | elapsed 00:00:10 | ETA 00:03:07 | 62.1 steps/s
+{"step": 672, "updates": 0, "elapsed_seconds": 10.577085241675377, "training_stage_at_step": "full", "steps_per_second": 63.53357136162754}
+MANSAC |#-----------------------------|   5.5% | 672/12,288 steps | elapsed 00:00:10 | ETA 00:03:02 | 63.5 steps/s
+{"step": 704, "updates": 0, "elapsed_seconds": 10.851850464940071, "training_stage_at_step": "full", "steps_per_second": 64.87372842765096}
+MANSAC |#-----------------------------|   5.7% | 704/12,288 steps | elapsed 00:00:10 | ETA 00:02:58 | 64.9 steps/s
+{"step": 736, "updates": 0, "elapsed_seconds": 11.126169674098492, "training_stage_at_step": "full", "steps_per_second": 66.15034837311477}
+MANSAC |#-----------------------------|   6.0% | 736/12,288 steps | elapsed 00:00:11 | ETA 00:02:54 | 66.1 steps/s
+{"step": 768, "updates": 0, "elapsed_seconds": 11.40079552680254, "training_stage_at_step": "full", "steps_per_second": 67.36372020658393}
+MANSAC |#-----------------------------|   6.2% | 768/12,288 steps | elapsed 00:00:11 | ETA 00:02:51 | 67.4 steps/s
+{"step": 800, "updates": 0, "elapsed_seconds": 11.675008185207844, "training_stage_at_step": "full", "steps_per_second": 68.52243589975333}
+MANSAC |#-----------------------------|   6.5% | 800/12,288 steps | elapsed 00:00:11 | ETA 00:02:47 | 68.5 steps/s
+{"step": 832, "updates": 0, "elapsed_seconds": 11.949501812458038, "training_stage_at_step": "full", "steps_per_second": 69.62633363782517}
+MANSAC |##----------------------------|   6.8% | 832/12,288 steps | elapsed 00:00:11 | ETA 00:02:44 | 69.6 steps/s
+{"step": 864, "updates": 0, "elapsed_seconds": 12.224861145019531, "training_stage_at_step": "full", "steps_per_second": 70.67564937962489}
+MANSAC |##----------------------------|   7.0% | 864/12,288 steps | elapsed 00:00:12 | ETA 00:02:41 | 70.7 steps/s
+{"step": 896, "updates": 0, "elapsed_seconds": 12.500121146440506, "training_stage_at_step": "full", "steps_per_second": 71.67930530458435}
+MANSAC |##----------------------------|   7.3% | 896/12,288 steps | elapsed 00:00:12 | ETA 00:02:38 | 71.7 steps/s
+{"step": 928, "updates": 0, "elapsed_seconds": 12.776655927300453, "training_stage_at_step": "full", "steps_per_second": 72.63246386850732}
+MANSAC |##----------------------------|   7.6% | 928/12,288 steps | elapsed 00:00:12 | ETA 00:02:36 | 72.6 steps/s
+{"step": 960, "updates": 0, "elapsed_seconds": 13.051487296819687, "training_stage_at_step": "full", "steps_per_second": 73.55483541204744}
+MANSAC |##----------------------------|   7.8% | 960/12,288 steps | elapsed 00:00:13 | ETA 00:02:34 | 73.5 steps/s
+{"step": 992, "updates": 0, "elapsed_seconds": 13.326344095170498, "training_stage_at_step": "full", "steps_per_second": 74.43902040316544}
+MANSAC |##----------------------------|   8.1% | 992/12,288 steps | elapsed 00:00:13 | ETA 00:02:31 | 74.4 steps/s
+{"step": 1024, "updates": 0, "elapsed_seconds": 13.600749336183071, "training_stage_at_step": "full", "steps_per_second": 75.28996930160147}
+MANSAC |##----------------------------|   8.3% | 1,024/12,288 steps | elapsed 00:00:13 | ETA 00:02:29 | 75.3 steps/s
+{"step": 1056, "updates": 0, "elapsed_seconds": 13.874936386942863, "training_stage_at_step": "full", "steps_per_second": 76.10845704444155}
+MANSAC |##----------------------------|   8.6% | 1,056/12,288 steps | elapsed 00:00:13 | ETA 00:02:27 | 76.1 steps/s
+{"step": 1088, "updates": 0, "elapsed_seconds": 14.149756491184235, "training_stage_at_step": "full", "steps_per_second": 76.89178260260944}
+MANSAC |##----------------------------|   8.9% | 1,088/12,288 steps | elapsed 00:00:14 | ETA 00:02:25 | 76.9 steps/s
+{"step": 1120, "updates": 0, "elapsed_seconds": 14.425602488219738, "training_stage_at_step": "full", "steps_per_second": 77.6397381609965}
+MANSAC |##----------------------------|   9.1% | 1,120/12,288 steps | elapsed 00:00:14 | ETA 00:02:23 | 77.6 steps/s
+{"step": 1152, "updates": 0, "elapsed_seconds": 14.69998174160719, "training_stage_at_step": "full", "steps_per_second": 78.3674442764341}
+MANSAC |##----------------------------|   9.4% | 1,152/12,288 steps | elapsed 00:00:14 | ETA 00:02:22 | 78.3 steps/s
+{"step": 1184, "updates": 0, "elapsed_seconds": 14.979391761124134, "training_stage_at_step": "full", "steps_per_second": 79.04192766176418}
+MANSAC |##----------------------------|   9.6% | 1,184/12,288 steps | elapsed 00:00:14 | ETA 00:02:20 | 79.0 steps/s
+{"step": 1216, "updates": 0, "elapsed_seconds": 15.259815976023674, "training_stage_at_step": "full", "steps_per_second": 79.68641311996078}
+MANSAC |##----------------------------|   9.9% | 1,216/12,288 steps | elapsed 00:00:15 | ETA 00:02:19 | 79.6 steps/s
+{"step": 1248, "updates": 0, "elapsed_seconds": 15.540038712322712, "training_stage_at_step": "full", "steps_per_second": 80.30868024867785}
+MANSAC |###---------------------------|  10.2% | 1,248/12,288 steps | elapsed 00:00:15 | ETA 00:02:17 | 80.3 steps/s
+{"step": 1280, "updates": 0, "elapsed_seconds": 15.819850608706474, "training_stage_at_step": "full", "steps_per_second": 80.91100426040373}
+MANSAC |###---------------------------|  10.4% | 1,280/12,288 steps | elapsed 00:00:15 | ETA 00:02:16 | 80.9 steps/s
+{"step": 1312, "updates": 0, "elapsed_seconds": 16.099680185317993, "training_stage_at_step": "full", "steps_per_second": 81.49230201457483}
+MANSAC |###---------------------------|  10.7% | 1,312/12,288 steps | elapsed 00:00:16 | ETA 00:02:14 | 81.5 steps/s
+{"step": 1344, "updates": 0, "elapsed_seconds": 16.37723783403635, "training_stage_at_step": "full", "steps_per_second": 82.0651207254744}
+MANSAC |###---------------------------|  10.9% | 1,344/12,288 steps | elapsed 00:00:16 | ETA 00:02:13 | 82.0 steps/s
+{"step": 1376, "updates": 0, "elapsed_seconds": 16.65411188453436, "training_stage_at_step": "full", "steps_per_second": 82.62223825203228}
+MANSAC |###---------------------------|  11.2% | 1,376/12,288 steps | elapsed 00:00:16 | ETA 00:02:12 | 82.6 steps/s
+{"step": 1408, "updates": 0, "elapsed_seconds": 16.92996494472027, "training_stage_at_step": "full", "steps_per_second": 83.16614975857318}
+MANSAC |###---------------------------|  11.5% | 1,408/12,288 steps | elapsed 00:00:16 | ETA 00:02:10 | 83.1 steps/s
+{"step": 1440, "updates": 0, "elapsed_seconds": 17.20595207065344, "training_stage_at_step": "full", "steps_per_second": 83.69196857499513}
+MANSAC |###---------------------------|  11.7% | 1,440/12,288 steps | elapsed 00:00:17 | ETA 00:02:09 | 83.7 steps/s
+{"step": 1472, "updates": 0, "elapsed_seconds": 17.483824625611305, "training_stage_at_step": "full", "steps_per_second": 84.19210507543815}
+MANSAC |###---------------------------|  12.0% | 1,472/12,288 steps | elapsed 00:00:17 | ETA 00:02:08 | 84.2 steps/s
+{"step": 1504, "updates": 0, "elapsed_seconds": 17.761606484651566, "training_stage_at_step": "full", "steps_per_second": 84.677025206006}
+MANSAC |###---------------------------|  12.2% | 1,504/12,288 steps | elapsed 00:00:17 | ETA 00:02:07 | 84.7 steps/s
+{"step": 1536, "updates": 0, "elapsed_seconds": 18.034647330641747, "training_stage_at_step": "full", "steps_per_second": 85.16939487861573}
+MANSAC |###---------------------------|  12.5% | 1,536/12,288 steps | elapsed 00:00:18 | ETA 00:02:06 | 85.2 steps/s
+{"step": 1568, "updates": 0, "elapsed_seconds": 18.30775225907564, "training_stage_at_step": "full", "steps_per_second": 85.64677835984483}
+MANSAC |###---------------------------|  12.8% | 1,568/12,288 steps | elapsed 00:00:18 | ETA 00:02:05 | 85.6 steps/s
+{"step": 1600, "updates": 0, "elapsed_seconds": 18.579697631299496, "training_stage_at_step": "full", "steps_per_second": 86.11550261747146}
+MANSAC |###---------------------------|  13.0% | 1,600/12,288 steps | elapsed 00:00:18 | ETA 00:02:04 | 86.1 steps/s
+{"step": 1632, "updates": 0, "elapsed_seconds": 18.852043822407722, "training_stage_at_step": "full", "steps_per_second": 86.56886305665113}
+MANSAC |###---------------------------|  13.3% | 1,632/12,288 steps | elapsed 00:00:18 | ETA 00:02:03 | 86.6 steps/s
+{"step": 1664, "updates": 0, "elapsed_seconds": 19.124227926135063, "training_stage_at_step": "full", "steps_per_second": 87.01004853252073}
+MANSAC |####--------------------------|  13.5% | 1,664/12,288 steps | elapsed 00:00:19 | ETA 00:02:02 | 87.0 steps/s
+{"step": 1696, "updates": 0, "elapsed_seconds": 19.3984549716115, "training_stage_at_step": "full", "steps_per_second": 87.42964336499976}
+MANSAC |####--------------------------|  13.8% | 1,696/12,288 steps | elapsed 00:00:19 | ETA 00:02:01 | 87.4 steps/s
+{"step": 1728, "updates": 0, "elapsed_seconds": 19.669864982366562, "training_stage_at_step": "full", "steps_per_second": 87.85012004653309}
+MANSAC |####--------------------------|  14.1% | 1,728/12,288 steps | elapsed 00:00:19 | ETA 00:02:00 | 87.8 steps/s
+{"step": 1760, "updates": 0, "elapsed_seconds": 19.94298656284809, "training_stage_at_step": "full", "steps_per_second": 88.25157628490382}
+MANSAC |####--------------------------|  14.3% | 1,760/12,288 steps | elapsed 00:00:19 | ETA 00:01:59 | 88.2 steps/s
+{"step": 1792, "updates": 0, "elapsed_seconds": 20.21440637856722, "training_stage_at_step": "full", "steps_per_second": 88.64964750585051}
+MANSAC |####--------------------------|  14.6% | 1,792/12,288 steps | elapsed 00:00:20 | ETA 00:01:58 | 88.6 steps/s
+{"step": 1824, "updates": 0, "elapsed_seconds": 20.485056832432747, "training_stage_at_step": "full", "steps_per_second": 89.04051450382951}
+MANSAC |####--------------------------|  14.8% | 1,824/12,288 steps | elapsed 00:00:20 | ETA 00:01:57 | 89.0 steps/s
+{"step": 1856, "updates": 0, "elapsed_seconds": 20.756193339824677, "training_stage_at_step": "full", "steps_per_second": 89.41909383927897}
+MANSAC |####--------------------------|  15.1% | 1,856/12,288 steps | elapsed 00:00:20 | ETA 00:01:56 | 89.4 steps/s
+{"step": 1888, "updates": 0, "elapsed_seconds": 21.03053141385317, "training_stage_at_step": "full", "steps_per_second": 89.77424121372141}
+MANSAC |####--------------------------|  15.4% | 1,888/12,288 steps | elapsed 00:00:21 | ETA 00:01:55 | 89.7 steps/s
+{"step": 1920, "updates": 0, "elapsed_seconds": 21.305623844265938, "training_stage_at_step": "full", "steps_per_second": 90.11705144305064}
+MANSAC |####--------------------------|  15.6% | 1,920/12,288 steps | elapsed 00:00:21 | ETA 00:01:55 | 90.1 steps/s
+{"step": 1952, "updates": 0, "elapsed_seconds": 21.577116273343563, "training_stage_at_step": "full", "steps_per_second": 90.46621315247334}
+MANSAC |####--------------------------|  15.9% | 1,952/12,288 steps | elapsed 00:00:21 | ETA 00:01:54 | 90.5 steps/s
+{"step": 1984, "updates": 0, "elapsed_seconds": 21.848299212753773, "training_stage_at_step": "full", "steps_per_second": 90.8079837556351}
+MANSAC |####--------------------------|  16.1% | 1,984/12,288 steps | elapsed 00:00:21 | ETA 00:01:53 | 90.8 steps/s
+{"step": 2144, "updates": 20, "elapsed_seconds": 24.036704294383526, "training_stage_at_step": "full", "steps_per_second": 89.19692041562338, "policy_loss": 2.269969900449117, "q_loss": 0.7887424429257711, "alpha": 0.2003048708041509}
+MANSAC |#####-------------------------|  17.4% | 2,144/12,288 steps | elapsed 00:00:24 | ETA 00:01:53 | 89.2 steps/s
+argv[0]=
+[A                             [A
+{"step": 2304, "updates": 40, "elapsed_seconds": 26.179969504475594, "training_stage_at_step": "full", "steps_per_second": 88.00621404872606, "policy_loss": 1.309468150138855, "q_loss": 0.4807854990164439, "alpha": 0.20025616387526193, "mean_return": -15.670281734469123, "interception_rate": 0.0}
+MANSAC |#####-------------------------|  18.8% | 2,304/12,288 steps | elapsed 00:00:26 | ETA 00:01:53 | 88.0 steps/s
+argv[0]=
+[A                             [A
+{"step": 2464, "updates": 60, "elapsed_seconds": 28.294683702290058, "training_stage_at_step": "full", "steps_per_second": 87.08349688321745, "policy_loss": 0.6520450413227081, "q_loss": 0.25038254757722217, "alpha": 0.19986051321029663, "mean_return": -12.265020475666768, "interception_rate": 0.0}
+MANSAC |######------------------------|  20.1% | 2,464/12,288 steps | elapsed 00:00:28 | ETA 00:01:52 | 87.1 steps/s
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+{"step": 2624, "updates": 80, "elapsed_seconds": 30.488991022109985, "training_stage_at_step": "full", "steps_per_second": 86.06385164065054, "policy_loss": 0.07097406188646953, "q_loss": 0.19637239476044974, "alpha": 0.1992905835310618, "mean_return": -9.332299815767861, "interception_rate": 0.0}
+MANSAC |######------------------------|  21.4% | 2,624/12,288 steps | elapsed 00:00:30 | ETA 00:01:52 | 86.1 steps/s
+{"step": 2784, "updates": 100, "elapsed_seconds": 32.4443493783474, "training_stage_at_step": "full", "steps_per_second": 85.80847060714913, "policy_loss": -0.290068198616306, "q_loss": 0.17624528209368387, "alpha": 0.19868082801500955, "mean_return": -9.332299815767861, "interception_rate": 0.0}
+MANSAC |######------------------------|  22.7% | 2,784/12,288 steps | elapsed 00:00:32 | ETA 00:01:50 | 85.8 steps/s
+{"step": 2944, "updates": 120, "elapsed_seconds": 34.39375878870487, "training_stage_at_step": "full", "steps_per_second": 85.5969252469965, "policy_loss": -0.523965855439504, "q_loss": 0.3655213415622711, "alpha": 0.198081836104393, "mean_return": -9.332299815767861, "interception_rate": 0.0}
+MANSAC |#######-----------------------|  24.0% | 2,944/12,288 steps | elapsed 00:00:34 | ETA 00:01:49 | 85.6 steps/s
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+{"step": 3104, "updates": 140, "elapsed_seconds": 110.88408722728491, "training_stage_at_step": "full", "steps_per_second": 27.993196116928562, "policy_loss": -0.5895030895868937, "q_loss": 0.17104612787564596, "alpha": 0.19751196106274924, "mean_return": -9.332299815767861, "interception_rate": 0.0}
+MANSAC |#######-----------------------|  25.3% | 3,104/12,288 steps | elapsed 00:01:50 | ETA 00:05:28 | 28.0 steps/s
+{"step": 3264, "updates": 160, "elapsed_seconds": 112.87374909222126, "training_stage_at_step": "full", "steps_per_second": 28.917263989638666, "policy_loss": -0.6618509590625763, "q_loss": 0.13206522166728973, "alpha": 0.19697380562623343, "mean_return": -9.332299815767861, "interception_rate": 0.0}
+MANSAC |#######-----------------------|  26.6% | 3,264/12,288 steps | elapsed 00:01:52 | ETA 00:05:12 | 28.9 steps/s
+{"step": 3424, "updates": 180, "elapsed_seconds": 114.94034183770418, "training_stage_at_step": "full", "steps_per_second": 29.789366772848908, "policy_loss": -0.6927215655644735, "q_loss": 0.5504757066567739, "alpha": 0.1964604655901591, "mean_return": -9.332299815767861, "interception_rate": 0.0}
+MANSAC |########----------------------|  27.9% | 3,424/12,288 steps | elapsed 00:01:54 | ETA 00:04:57 | 29.8 steps/s
+{"step": 3584, "updates": 200, "elapsed_seconds": 116.9317726045847, "training_stage_at_step": "full", "steps_per_second": 30.650352082830544, "policy_loss": -0.7304269075393677, "q_loss": 0.31600486238797504, "alpha": 0.19596560299396515, "mean_return": -9.332299815767861, "interception_rate": 0.0}
+MANSAC |########----------------------|  29.2% | 3,584/12,288 steps | elapsed 00:01:56 | ETA 00:04:43 | 30.6 steps/s
+{"step": 3744, "updates": 220, "elapsed_seconds": 118.87996887415648, "training_stage_at_step": "full", "steps_per_second": 31.49395171833625, "policy_loss": -0.7972829739252726, "q_loss": 0.08000239729881287, "alpha": 0.19548479715983072, "mean_return": -9.332299815767861, "interception_rate": 0.0}
+MANSAC |#########---------------------|  30.5% | 3,744/12,288 steps | elapsed 00:01:58 | ETA 00:04:31 | 31.5 steps/s
+{"step": 3904, "updates": 240, "elapsed_seconds": 120.88780394941568, "training_stage_at_step": "full", "steps_per_second": 32.29440747913322, "policy_loss": -0.8377891381581625, "q_loss": 0.06476978212594986, "alpha": 0.19501450657844543, "mean_return": -9.332299815767861, "interception_rate": 0.0}
+MANSAC |#########---------------------|  31.8% | 3,904/12,288 steps | elapsed 00:02:00 | ETA 00:04:19 | 32.3 steps/s
+{"step": 4064, "updates": 260, "elapsed_seconds": 122.8409624248743, "training_stage_at_step": "full", "steps_per_second": 33.08342689422851, "policy_loss": -0.8937717278798422, "q_loss": 0.09135253230730693, "alpha": 0.19455336531003317, "mean_return": -9.332299815767861, "interception_rate": 0.0}
+MANSAC |#########---------------------|  33.1% | 4,064/12,288 steps | elapsed 00:02:02 | ETA 00:04:08 | 33.1 steps/s
+{"step": 4224, "updates": 280, "elapsed_seconds": 124.81900738179684, "training_stage_at_step": "full", "steps_per_second": 33.84099976920673, "policy_loss": -0.9452003836631775, "q_loss": 0.26150110363960266, "alpha": 0.19409993787606558, "mean_return": -9.332299815767861, "interception_rate": 0.0}
+MANSAC |##########--------------------|  34.4% | 4,224/12,288 steps | elapsed 00:02:04 | ETA 00:03:58 | 33.8 steps/s
+{"step": 4384, "updates": 300, "elapsed_seconds": 126.83694466948509, "training_stage_at_step": "full", "steps_per_second": 34.564061846679905, "policy_loss": -1.0170798301696777, "q_loss": 0.2708582431077957, "alpha": 0.19365275899569193, "mean_return": -9.332299815767861, "interception_rate": 0.0}
+MANSAC |##########--------------------|  35.7% | 4,384/12,288 steps | elapsed 00:02:06 | ETA 00:03:48 | 34.6 steps/s
+{"step": 4544, "updates": 320, "elapsed_seconds": 128.84055568277836, "training_stage_at_step": "full", "steps_per_second": 35.268398028241194, "policy_loss": -1.050419767697652, "q_loss": 0.039222680032253265, "alpha": 0.19321080048878989, "mean_return": -9.332299815767861, "interception_rate": 0.0}
+MANSAC |###########-------------------|  37.0% | 4,544/12,288 steps | elapsed 00:02:08 | ETA 00:03:39 | 35.3 steps/s
+{"step": 4704, "updates": 340, "elapsed_seconds": 130.8076241761446, "training_stage_at_step": "full", "steps_per_second": 35.96120661640966, "policy_loss": -1.0875459512074788, "q_loss": 0.12069204946358998, "alpha": 0.19277393321196237, "mean_return": -9.332299815767861, "interception_rate": 0.0}
+MANSAC |###########-------------------|  38.3% | 4,704/12,288 steps | elapsed 00:02:10 | ETA 00:03:30 | 36.0 steps/s
+argv[0]=
+[A                             [A
+{"step": 4864, "updates": 360, "elapsed_seconds": 132.88180816173553, "training_stage_at_step": "full", "steps_per_second": 36.603957059944875, "policy_loss": -1.1291126410166423, "q_loss": 0.156332328915596, "alpha": 0.19234136243661246, "mean_return": -9.127442067044989, "interception_rate": 0.0}
+MANSAC |###########-------------------|  39.6% | 4,864/12,288 steps | elapsed 00:02:12 | ETA 00:03:22 | 36.6 steps/s
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+{"step": 5024, "updates": 380, "elapsed_seconds": 135.21348387002945, "training_stage_at_step": "full", "steps_per_second": 37.15605763718945, "policy_loss": -1.173385222752889, "q_loss": 0.4384482701619466, "alpha": 0.191913311680158, "mean_return": -9.407446226489682, "interception_rate": 0.0}
+MANSAC |############------------------|  40.9% | 5,024/12,288 steps | elapsed 00:02:15 | ETA 00:03:15 | 37.2 steps/s
+{"step": 5184, "updates": 400, "elapsed_seconds": 137.20874777436256, "training_stage_at_step": "full", "steps_per_second": 37.78184761604996, "policy_loss": -1.2382813294728596, "q_loss": 0.03626861795783043, "alpha": 0.19148858884970346, "mean_return": -9.407446226489682, "interception_rate": 0.0}
+MANSAC |############------------------|  42.2% | 5,184/12,288 steps | elapsed 00:02:17 | ETA 00:03:08 | 37.8 steps/s
+{"step": 5344, "updates": 420, "elapsed_seconds": 139.22472822666168, "training_stage_at_step": "full", "steps_per_second": 38.383985862768725, "policy_loss": -1.2951098481814067, "q_loss": 0.10674982766310374, "alpha": 0.1910667965809504, "mean_return": -9.407446226489682, "interception_rate": 0.0}
+MANSAC |#############-----------------|  43.5% | 5,344/12,288 steps | elapsed 00:02:19 | ETA 00:03:00 | 38.4 steps/s
+{"step": 5504, "updates": 440, "elapsed_seconds": 141.1936361566186, "training_stage_at_step": "full", "steps_per_second": 38.98192687590187, "policy_loss": -1.3309574921925862, "q_loss": 0.035733879854281746, "alpha": 0.1906485309203466, "mean_return": -9.407446226489682, "interception_rate": 0.0}
+MANSAC |#############-----------------|  44.8% | 5,504/12,288 steps | elapsed 00:02:21 | ETA 00:02:54 | 39.0 steps/s
+{"step": 5664, "updates": 460, "elapsed_seconds": 143.19626691192389, "training_stage_at_step": "full", "steps_per_second": 39.55410376363912, "policy_loss": -1.375293215115865, "q_loss": 0.1523238569498062, "alpha": 0.19023280839125314, "mean_return": -9.407446226489682, "interception_rate": 0.0}
+MANSAC |#############-----------------|  46.1% | 5,664/12,288 steps | elapsed 00:02:23 | ETA 00:02:47 | 39.6 steps/s
+{"step": 5824, "updates": 480, "elapsed_seconds": 145.23955531418324, "training_stage_at_step": "full", "steps_per_second": 40.0992690138818, "policy_loss": -1.4127354224522908, "q_loss": 0.02947216046353181, "alpha": 0.18981999655564627, "mean_return": -9.407446226489682, "interception_rate": 0.0}
+MANSAC |##############----------------|  47.4% | 5,824/12,288 steps | elapsed 00:02:25 | ETA 00:02:41 | 40.1 steps/s
+{"step": 5984, "updates": 500, "elapsed_seconds": 147.2302451506257, "training_stage_at_step": "full", "steps_per_second": 40.643822835980444, "policy_loss": -1.4617760976155598, "q_loss": 0.10273782163858414, "alpha": 0.18940926094849905, "mean_return": -9.407446226489682, "interception_rate": 0.0}
+MANSAC |##############----------------|  48.7% | 5,984/12,288 steps | elapsed 00:02:27 | ETA 00:02:35 | 40.6 steps/s
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+{"step": 6144, "updates": 520, "elapsed_seconds": 149.17649845033884, "training_stage_at_step": "full", "steps_per_second": 41.18611218137252, "policy_loss": -1.4895178079605103, "q_loss": 0.024832171698411305, "alpha": 0.18900111814339957, "mean_return": -9.407446226489682, "interception_rate": 0.0}
+MANSAC |###############---------------|  50.0% | 6,144/12,288 steps | elapsed 00:03:42 | ETA 00:03:42 | 27.7 steps/s
+{"step": 6304, "updates": 540, "elapsed_seconds": 223.97195935994387, "training_stage_at_step": "full", "steps_per_second": 28.146380546990184, "policy_loss": -1.5420289834340413, "q_loss": 0.025252327943841617, "alpha": 0.18859526018301645, "mean_return": -9.407446226489682, "interception_rate": 0.0}
+MANSAC |###############---------------|  51.3% | 6,304/12,288 steps | elapsed 00:03:43 | ETA 00:03:32 | 28.1 steps/s
+argv[0]=
+[A                             [A
+{"step": 6464, "updates": 560, "elapsed_seconds": 226.02418415248394, "training_stage_at_step": "full", "steps_per_second": 28.59870957719797, "policy_loss": -1.6142402092615764, "q_loss": 0.029469728469848633, "alpha": 0.18819144864877066, "mean_return": -10.154468909517185, "interception_rate": 0.0}
+MANSAC |###############---------------|  52.6% | 6,464/12,288 steps | elapsed 00:03:46 | ETA 00:03:23 | 28.6 steps/s
+{"step": 6624, "updates": 580, "elapsed_seconds": 227.9490386173129, "training_stage_at_step": "full", "steps_per_second": 29.059126724901667, "policy_loss": -1.629565715789795, "q_loss": 0.028039874508976936, "alpha": 0.1877896636724472, "mean_return": -10.154468909517185, "interception_rate": 0.0}
+MANSAC |################--------------|  53.9% | 6,624/12,288 steps | elapsed 00:03:47 | ETA 00:03:14 | 29.1 steps/s
+{"step": 6784, "updates": 600, "elapsed_seconds": 229.8810401186347, "training_stage_at_step": "full", "steps_per_second": 29.51091571753365, "policy_loss": -1.668720046679179, "q_loss": 0.1628188838561376, "alpha": 0.18738981584707895, "mean_return": -10.154468909517185, "interception_rate": 0.0}
+MANSAC |################--------------|  55.2% | 6,784/12,288 steps | elapsed 00:03:49 | ETA 00:03:06 | 29.5 steps/s
+{"step": 6944, "updates": 620, "elapsed_seconds": 231.81001663208008, "training_stage_at_step": "full", "steps_per_second": 29.9555649099549, "policy_loss": -1.7307765483856201, "q_loss": 0.024514311303695042, "alpha": 0.18699178596337637, "mean_return": -10.154468909517185, "interception_rate": 0.0}
+MANSAC |################--------------|  56.5% | 6,944/12,288 steps | elapsed 00:03:51 | ETA 00:02:58 | 30.0 steps/s
+{"step": 7104, "updates": 640, "elapsed_seconds": 233.74723049998283, "training_stage_at_step": "full", "steps_per_second": 30.3918039362632, "policy_loss": -1.766460378964742, "q_loss": 0.08830993870894115, "alpha": 0.18659569323062897, "mean_return": -10.154468909517185, "interception_rate": 0.0}
+MANSAC |#################-------------|  57.8% | 7,104/12,288 steps | elapsed 00:03:53 | ETA 00:02:50 | 30.4 steps/s
+{"step": 7264, "updates": 660, "elapsed_seconds": 235.68186257779598, "training_stage_at_step": "full", "steps_per_second": 30.82120923752558, "policy_loss": -1.8185196717580159, "q_loss": 0.1411352107922236, "alpha": 0.18620121479034424, "mean_return": -10.154468909517185, "interception_rate": 0.0}
+MANSAC |#################-------------|  59.1% | 7,264/12,288 steps | elapsed 00:03:55 | ETA 00:02:43 | 30.8 steps/s
+{"step": 7424, "updates": 680, "elapsed_seconds": 237.60913733392954, "training_stage_at_step": "full", "steps_per_second": 31.244589679085063, "policy_loss": -1.867536147435506, "q_loss": 0.021521352231502533, "alpha": 0.1858083705107371, "mean_return": -10.154468909517185, "interception_rate": 0.0}
+MANSAC |##################------------|  60.4% | 7,424/12,288 steps | elapsed 00:03:57 | ETA 00:02:35 | 31.2 steps/s
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+{"step": 7584, "updates": 700, "elapsed_seconds": 239.77946408838034, "training_stage_at_step": "full", "steps_per_second": 31.62906393520261, "policy_loss": -1.9020109971364338, "q_loss": 0.2243732511997223, "alpha": 0.1854172945022583, "mean_return": -10.875388364187986, "interception_rate": 0.0}
+MANSAC |##################------------|  61.7% | 7,584/12,288 steps | elapsed 00:03:59 | ETA 00:02:28 | 31.6 steps/s
+argv[0]=
+[A                             [A
+{"step": 7744, "updates": 720, "elapsed_seconds": 241.86883903294802, "training_stage_at_step": "full", "steps_per_second": 32.01735300405974, "policy_loss": -1.9339012304941814, "q_loss": 0.022193727393945057, "alpha": 0.1850276788075765, "mean_return": -10.658629589867248, "interception_rate": 0.0}
+MANSAC |##################------------|  63.0% | 7,744/12,288 steps | elapsed 00:04:01 | ETA 00:02:21 | 32.0 steps/s
+{"step": 7904, "updates": 740, "elapsed_seconds": 243.846447609365, "training_stage_at_step": "full", "steps_per_second": 32.41384107699605, "policy_loss": -1.970702091852824, "q_loss": 0.021091360598802567, "alpha": 0.18463987608750662, "mean_return": -10.658629589867248, "interception_rate": 0.0}
+MANSAC |###################-----------|  64.3% | 7,904/12,288 steps | elapsed 00:04:03 | ETA 00:02:15 | 32.4 steps/s
+{"step": 8064, "updates": 760, "elapsed_seconds": 245.80973300337791, "training_stage_at_step": "full", "steps_per_second": 32.805861271120556, "policy_loss": -2.0039528210957847, "q_loss": 0.2309116174777349, "alpha": 0.18425333499908447, "mean_return": -10.658629589867248, "interception_rate": 0.0}
+MANSAC |###################-----------|  65.6% | 8,064/12,288 steps | elapsed 00:04:05 | ETA 00:02:08 | 32.8 steps/s
+{"step": 8224, "updates": 780, "elapsed_seconds": 247.77140136808157, "training_stage_at_step": "full", "steps_per_second": 33.19188556302621, "policy_loss": -2.0657039483388266, "q_loss": 0.17918129762013754, "alpha": 0.1838683784008026, "mean_return": -10.658629589867248, "interception_rate": 0.0}
+MANSAC |####################----------|  66.9% | 8,224/12,288 steps | elapsed 00:04:07 | ETA 00:02:02 | 33.2 steps/s
+{"step": 8384, "updates": 800, "elapsed_seconds": 249.72933499515057, "training_stage_at_step": "full", "steps_per_second": 33.57234743832881, "policy_loss": -2.1013261874516806, "q_loss": 0.34619929393132526, "alpha": 0.1834844450155894, "mean_return": -10.658629589867248, "interception_rate": 0.0}
+MANSAC |####################----------|  68.2% | 8,384/12,288 steps | elapsed 00:04:09 | ETA 00:01:56 | 33.6 steps/s
+{"step": 8544, "updates": 820, "elapsed_seconds": 251.67683712393045, "training_stage_at_step": "full", "steps_per_second": 33.9482969415766, "policy_loss": -2.1415721575419107, "q_loss": 0.06815161431829135, "alpha": 0.1831018328666687, "mean_return": -10.658629589867248, "interception_rate": 0.0}
+MANSAC |####################----------|  69.5% | 8,544/12,288 steps | elapsed 00:04:11 | ETA 00:01:50 | 33.9 steps/s
+{"step": 8704, "updates": 840, "elapsed_seconds": 253.62250132858753, "training_stage_at_step": "full", "steps_per_second": 34.31872154246794, "policy_loss": -2.222732663154602, "q_loss": 0.20526442428429922, "alpha": 0.18272075057029724, "mean_return": -10.658629589867248, "interception_rate": 0.0}
+MANSAC |#####################---------|  70.8% | 8,704/12,288 steps | elapsed 00:04:13 | ETA 00:01:44 | 34.3 steps/s
+argv[0]=
+[A                             [A
+{"step": 8864, "updates": 860, "elapsed_seconds": 255.68097537010908, "training_stage_at_step": "full", "steps_per_second": 34.66820316673535, "policy_loss": -2.2196494738260903, "q_loss": 0.3625316917896271, "alpha": 0.18234104911486307, "mean_return": -10.404452866560579, "interception_rate": 0.0}
+MANSAC |#####################---------|  72.1% | 8,864/12,288 steps | elapsed 00:04:15 | ETA 00:01:38 | 34.7 steps/s
+{"step": 9024, "updates": 880, "elapsed_seconds": 257.607973203063, "training_stage_at_step": "full", "steps_per_second": 35.02997165730856, "policy_loss": -2.25008495648702, "q_loss": 0.21661951641241708, "alpha": 0.18196243047714233, "mean_return": -10.404452866560579, "interception_rate": 0.0}
+MANSAC |######################--------|  73.4% | 9,024/12,288 steps | elapsed 00:04:17 | ETA 00:01:33 | 35.0 steps/s
+{"step": 9184, "updates": 900, "elapsed_seconds": 259.53231270611286, "training_stage_at_step": "full", "steps_per_second": 35.386730477756366, "policy_loss": -2.3349787394205728, "q_loss": 0.05471563090880712, "alpha": 0.18158497412999472, "mean_return": -10.404452866560579, "interception_rate": 0.0}
+MANSAC |######################--------|  74.7% | 9,184/12,288 steps | elapsed 00:04:19 | ETA 00:01:27 | 35.4 steps/s
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+{"step": 9344, "updates": 920, "elapsed_seconds": 335.38582427054644, "training_stage_at_step": "full", "steps_per_second": 27.86045003638095, "policy_loss": -2.3710285822550454, "q_loss": 0.13409181932608286, "alpha": 0.1812086155017217, "mean_return": -10.404452866560579, "interception_rate": 0.0}
+MANSAC |######################--------|  76.0% | 9,344/12,288 steps | elapsed 00:05:35 | ETA 00:01:45 | 27.9 steps/s
+{"step": 9504, "updates": 940, "elapsed_seconds": 337.3295393437147, "training_stage_at_step": "full", "steps_per_second": 28.17422991917735, "policy_loss": -2.417745351791382, "q_loss": 0.017792625352740288, "alpha": 0.18083360294500986, "mean_return": -10.404452866560579, "interception_rate": 0.0}
+MANSAC |#######################-------|  77.3% | 9,504/12,288 steps | elapsed 00:05:37 | ETA 00:01:38 | 28.2 steps/s
+{"step": 9664, "updates": 960, "elapsed_seconds": 339.2656829431653, "training_stage_at_step": "full", "steps_per_second": 28.485050171192643, "policy_loss": -2.4474286238352456, "q_loss": 0.22535841166973114, "alpha": 0.180459996064504, "mean_return": -10.404452866560579, "interception_rate": 0.0}
+MANSAC |#######################-------|  78.6% | 9,664/12,288 steps | elapsed 00:05:39 | ETA 00:01:32 | 28.5 steps/s
+argv[0]=
+[A                             [A
+{"step": 9824, "updates": 980, "elapsed_seconds": 341.3485578298569, "training_stage_at_step": "full", "steps_per_second": 28.779966326668102, "policy_loss": -2.4860382874806723, "q_loss": 0.01699566872169574, "alpha": 0.18008744219938913, "mean_return": -10.246735090216543, "interception_rate": 0.0}
+MANSAC |#######################-------|  79.9% | 9,824/12,288 steps | elapsed 00:05:41 | ETA 00:01:25 | 28.8 steps/s
+argv[0]=
+[A                             [A
+{"step": 9984, "updates": 1000, "elapsed_seconds": 343.4080248475075, "training_stage_at_step": "full", "steps_per_second": 29.07328681219217, "policy_loss": -2.5204362869262695, "q_loss": 0.4182303845882416, "alpha": 0.1797159562508265, "mean_return": -10.514934303231769, "interception_rate": 0.0}
+MANSAC |########################------|  81.2% | 9,984/12,288 steps | elapsed 00:05:43 | ETA 00:01:19 | 29.1 steps/s
+argv[0]=
+[A                             [A
+{"step": 10144, "updates": 1020, "elapsed_seconds": 345.4646721854806, "training_stage_at_step": "full", "steps_per_second": 29.363349762587788, "policy_loss": -2.581303517023722, "q_loss": 0.07936590909957886, "alpha": 0.17934545874595642, "mean_return": -10.762834160009735, "interception_rate": 0.0}
+MANSAC |########################------|  82.6% | 10,144/12,288 steps | elapsed 00:05:45 | ETA 00:01:13 | 29.4 steps/s
+{"step": 10304, "updates": 1040, "elapsed_seconds": 347.41594137996435, "training_stage_at_step": "full", "steps_per_second": 29.658972927585516, "policy_loss": -2.611741065979004, "q_loss": 0.020217341060439747, "alpha": 0.1789761483669281, "mean_return": -10.762834160009735, "interception_rate": 0.0}
+MANSAC |#########################-----|  83.9% | 10,304/12,288 steps | elapsed 00:05:47 | ETA 00:01:06 | 29.7 steps/s
+{"step": 10464, "updates": 1060, "elapsed_seconds": 349.40536074340343, "training_stage_at_step": "full", "steps_per_second": 29.94802363002255, "policy_loss": -2.6528778076171875, "q_loss": 0.47577566901842755, "alpha": 0.17860785126686096, "mean_return": -10.762834160009735, "interception_rate": 0.0}
+MANSAC |#########################-----|  85.2% | 10,464/12,288 steps | elapsed 00:05:49 | ETA 00:01:00 | 29.9 steps/s
+{"step": 10624, "updates": 1080, "elapsed_seconds": 351.39910273998976, "training_stage_at_step": "full", "steps_per_second": 30.23342950269569, "policy_loss": -2.694035371144613, "q_loss": 0.2306310534477234, "alpha": 0.17824052274227142, "mean_return": -10.762834160009735, "interception_rate": 0.0}
+MANSAC |#########################-----|  86.5% | 10,624/12,288 steps | elapsed 00:05:51 | ETA 00:00:55 | 30.2 steps/s
+{"step": 10784, "updates": 1100, "elapsed_seconds": 353.3563086986542, "training_stage_at_step": "full", "steps_per_second": 30.518770245578676, "policy_loss": -2.753618319829305, "q_loss": 0.23230584959189096, "alpha": 0.17787415782610574, "mean_return": -10.762834160009735, "interception_rate": 0.0}
+MANSAC |##########################----|  87.8% | 10,784/12,288 steps | elapsed 00:05:53 | ETA 00:00:49 | 30.5 steps/s
+{"step": 10944, "updates": 1120, "elapsed_seconds": 355.35334212332964, "training_stage_at_step": "full", "steps_per_second": 30.797515325469355, "policy_loss": -2.7038520971934, "q_loss": 0.21729190150896707, "alpha": 0.1775089899698893, "mean_return": -10.762834160009735, "interception_rate": 0.0}
+MANSAC |##########################----|  89.1% | 10,944/12,288 steps | elapsed 00:05:55 | ETA 00:00:43 | 30.8 steps/s
+{"step": 11104, "updates": 1140, "elapsed_seconds": 357.3963704034686, "training_stage_at_step": "full", "steps_per_second": 31.06914596660446, "policy_loss": -2.804289976755778, "q_loss": 0.026293377081553142, "alpha": 0.1771448403596878, "mean_return": -10.762834160009735, "interception_rate": 0.0}
+MANSAC |###########################---|  90.4% | 11,104/12,288 steps | elapsed 00:05:57 | ETA 00:00:38 | 31.1 steps/s
+argv[0]=
+[A                             [A
+{"step": 11264, "updates": 1160, "elapsed_seconds": 359.5246978253126, "training_stage_at_step": "full", "steps_per_second": 31.330253715901875, "policy_loss": -2.875276803970337, "q_loss": 0.04437385375301043, "alpha": 0.17678168912728628, "mean_return": -10.958720153122744, "interception_rate": 0.0}
+MANSAC |###########################---|  91.7% | 11,264/12,288 steps | elapsed 00:05:59 | ETA 00:00:32 | 31.3 steps/s
+{"step": 11424, "updates": 1180, "elapsed_seconds": 361.46871477365494, "training_stage_at_step": "full", "steps_per_second": 31.604394884225314, "policy_loss": -2.9081900119781494, "q_loss": 0.4934825400511424, "alpha": 0.1764195462067922, "mean_return": -10.958720153122744, "interception_rate": 0.0}
+MANSAC |###########################---|  93.0% | 11,424/12,288 steps | elapsed 00:06:01 | ETA 00:00:27 | 31.6 steps/s
+{"step": 11584, "updates": 1200, "elapsed_seconds": 363.41615626215935, "training_stage_at_step": "full", "steps_per_second": 31.875302735973, "policy_loss": -2.971908966700236, "q_loss": 0.01606275203327338, "alpha": 0.17605823775132498, "mean_return": -10.958720153122744, "interception_rate": 0.0}
+MANSAC |############################--|  94.3% | 11,584/12,288 steps | elapsed 00:06:03 | ETA 00:00:22 | 31.9 steps/s
+{"step": 11744, "updates": 1220, "elapsed_seconds": 365.37770799547434, "training_stage_at_step": "full", "steps_per_second": 32.14208131204727, "policy_loss": -2.9814035892486572, "q_loss": 0.017093056812882423, "alpha": 0.175697922706604, "mean_return": -10.958720153122744, "interception_rate": 0.0}
+MANSAC |############################--|  95.6% | 11,744/12,288 steps | elapsed 00:06:05 | ETA 00:00:16 | 32.1 steps/s
+{"step": 11904, "updates": 1240, "elapsed_seconds": 367.3178398385644, "training_stage_at_step": "full", "steps_per_second": 32.40790048539921, "policy_loss": -3.006171226501465, "q_loss": 0.4732074439525604, "alpha": 0.1753386656443278, "mean_return": -10.958720153122744, "interception_rate": 0.0}
+MANSAC |#############################-|  96.9% | 11,904/12,288 steps | elapsed 00:06:07 | ETA 00:00:11 | 32.4 steps/s
+argv[0]=
+[A                             [A
+{"step": 12064, "updates": 1260, "elapsed_seconds": 369.39488960057497, "training_stage_at_step": "full", "steps_per_second": 32.65881672874454, "policy_loss": -3.0750696659088135, "q_loss": 0.02033924063046773, "alpha": 0.17498022814591727, "mean_return": -10.827853581517576, "interception_rate": 0.0}
+MANSAC |#############################-|  98.2% | 12,064/12,288 steps | elapsed 00:06:09 | ETA 00:00:06 | 32.7 steps/s
+{"step": 12224, "updates": 1280, "elapsed_seconds": 371.39220740646124, "training_stage_at_step": "full", "steps_per_second": 32.91399161378133, "policy_loss": -3.092620849609375, "q_loss": 0.21377000212669373, "alpha": 0.17462271948655447, "mean_return": -10.827853581517576, "interception_rate": 0.0}
+MANSAC |#############################-|  99.5% | 12,224/12,288 steps | elapsed 00:06:11 | ETA 00:00:01 | 32.9 steps/s
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+{"step": 12288, "updates": 1288, "elapsed_seconds": 372.20957681536674, "training_stage_at_step": "full", "steps_per_second": 33.01365887771184, "policy_loss": -3.120833953221639, "q_loss": 0.0175266753261288, "alpha": 0.17447999119758606, "mean_return": -10.827853581517576, "interception_rate": 0.0}
+MANSAC |##############################| 100.0% | 12,288/12,288 steps | elapsed 00:07:24 | ETA 00:00:00 | 27.6 steps/s
+completed: runs/comparison_mansac_s11_t12288/latest.pt

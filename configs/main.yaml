@@ -1,0 +1,52 @@
+# Canonical training recipe for the 250k runs shipped in checkpoints/.
+# The packaged IPPO and MANSAC runs used parallel_envs: false; the packaged
+# MAPPO run used parallel_envs: true. Their exact settings are recorded in
+# runs/main/<algo>/seed_11/config.json.
+env:
+  safety_filter: true
+  max_steps: 700
+  weather: random
+  reward_version: v4
+  shaping_scale: 0.12
+train:
+  total_steps: 250000
+  num_envs: 4
+  parallel_envs: true
+  rollout_steps: 256
+  ppo_epochs: 5
+  minibatch_size: 256
+  hidden: 128
+  lr: 0.0003
+  gamma: 0.997
+  gae_lambda: 0.97
+  clip: 0.2
+  target_kl: 0.03
+  entropy_coef: 0.002
+  value_coef: 0.5
+  max_grad_norm: 0.5
+  warmup_steps: 2000
+  batch_size: 256
+  replay_capacity: 100000
+  sac_collect_steps: 8
+  sac_updates_per_collect: 4
+  alpha: 0.2
+  tau: 0.005
+  eval_interval: 10240
+  validation_episodes: 10
+  save_interval: 10240
+  torch_threads: 1
+  shared_policy: true
+  curriculum:
+  - name: one_intruder
+    until_steps: 50000
+    weather: clear
+    spawn_jitter: 0.0
+    num_attackers: 1
+  - name: two_intruders
+    until_steps: 100000
+    weather: clear
+    spawn_jitter: 4.0
+    num_attackers: 2
+  actor_lr: 0.00012
+  initial_log_std: -0.8
+  individual_reward_weight: 0.75

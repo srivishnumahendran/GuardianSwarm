@@ -1,0 +1,4 @@
+{"step": 3072, "validation_environment": "full_original_3v3", "weighted_protection_score": 0.19227994227994227, "interception_rate": 0.25000000000000006, "mean_return": -5.984642409202284}
+{"step": 6144, "validation_environment": "full_original_3v3", "weighted_protection_score": 0.18831168831168832, "interception_rate": 0.25, "mean_return": -6.373503499211737}
+{"step": 9216, "validation_environment": "full_original_3v3", "weighted_protection_score": 0.1910894660894661, "interception_rate": 0.25, "mean_return": -6.296719307641157}
+{"step": 12288, "validation_environment": "full_original_3v3", "weighted_protection_score": 0.17124819624819623, "interception_rate": 0.22222222222222224, "mean_return": -6.283950522081066}

@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GuardianSwarm — Technical Documentation</title>
+<style>
+  :root{
+    --bg:#f6f8fa; --panel:#ffffff; --ink:#1c2733; --muted:#5b6b7b;
+    --line:#dfe6ee; --accent:#0b6e6b; --accent-soft:#e4f3f2;
+    --code-bg:#0f2030; --code-ink:#d8e6f3; --accent2:#1f6feb;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--accent2);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  header{position:fixed;top:0;left:0;right:0;height:58px;z-index:30;
+    background:linear-gradient(90deg,#0b3d46,#0b6e6b);color:#fff;
+    display:flex;align-items:center;padding:0 22px;gap:12px;
+    box-shadow:0 2px 10px rgba(15,32,48,.18)}
+  header .logo{font-weight:700;font-size:18px;letter-spacing:.02em}
+  header .tag{margin-left:auto;font-size:12.5px;opacity:.85}
+
+  nav{position:fixed;top:58px;bottom:0;left:0;width:262px;overflow-y:auto;
+    padding:18px 14px 40px;background:var(--panel);border-right:1px solid var(--line)}
+  nav a{display:block;color:var(--muted);font-size:13.5px;padding:5px 10px;border-radius:6px;margin:1px 0}
+  nav a:hover{background:var(--accent-soft);color:var(--accent);text-decoration:none}
+  nav a.group{font-weight:700;color:var(--ink);margin-top:12px;font-size:11.5px;
+    text-transform:uppercase;letter-spacing:.06em;padding:6px 10px 3px}
+  nav a.sub{padding-left:22px;font-size:13px}
+  nav a.active{background:var(--accent);color:#fff}
+
+  main{margin-left:262px;padding:86px 34px 90px;max-width:980px}
+  section{margin-bottom:20px;background:var(--panel);border:1px solid var(--line);
+    border-radius:12px;padding:30px 34px;scroll-margin-top:74px}
+  h1.sec{font-size:27px;margin:0 0 6px;letter-spacing:-.02em}
+  .kicker{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 4px}
+  h2{font-size:21px;margin:28px 0 10px;letter-spacing:-.01em;color:#123}
+  h3{font-size:17px;margin:20px 0 8px}
+  p{margin:10px 0}
+  ul,ol{margin:10px 0;padding-left:24px}
+  li{margin:5px 0}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;
+    background:#eef2f6;color:#0d3d54;padding:2px 6px;border-radius:5px}
+  pre{background:var(--code-bg);color:var(--code-ink);border-radius:10px;
+    padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.55}
+  pre code{background:none;color:inherit;padding:0}
+  table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  th{background:#eef4f8;font-weight:600}
+  tr:nth-child(even) td{background:#fafcfe}
+  .note{background:var(--accent-soft);border:1px solid #cfe8e4;border-radius:10px;
+    padding:12px 16px;margin:14px 0;font-size:14.5px}
+  .note b{color:var(--accent)}
+  .badge{display:inline-block;background:var(--accent);color:#fff;border-radius:20px;
+    padding:2px 11px;font-size:12px;font-weight:600;margin-left:6px;vertical-align:2px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:980px){nav{display:none}main{margin-left:0;padding:80px 14px 60px}}
+  @media print{nav,header{display:none}main{margin:0;padding:0}section{border:0;page-break-after:always}}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="logo">GuardianSwarm</span>
+  <span class="tag">Technical Documentation</span>
+</header>
+
+<nav id="nav">
+  <a href="#overview">Overview</a>
+  <a href="#quickstart">Quick start</a>
+  <a href="#layout">Project layout</a>
+  <a class="group" href="#world">The world &amp; the rules</a>
+  <a class="sub" href="#arena">Arena and agents</a>
+  <a class="sub" href="#timing">Timing and controls</a>
+  <a class="sub" href="#observations">Observations</a>
+  <a class="sub" href="#behaviors">Intruder behaviors &amp; scenarios</a>
+  <a class="sub" href="#episode">Episode flow &amp; termination</a>
+  <a class="group" href="#reward">Reward design</a>
+  <a class="group" href="#metrics">Outcome metrics</a>
+  <a class="group" href="#algorithms">Algorithms</a>
+  <a class="sub" href="#network">Network architecture</a>
+  <a class="sub" href="#ippo">IPPO</a>
+  <a class="sub" href="#mappo">MAPPO (shared-individual)</a>
+  <a class="sub" href="#mansac">MANSAC</a>
+  <a class="sub" href="#mappo-v4">Shared-team MAPPO v4</a>
+  <a class="group" href="#option-a">Option A — DAgger</a>
+  <a class="group" href="#option-b">Option B — Hybrid approach</a>
+  <a class="group" href="#training">Training</a>
+  <a class="sub" href="#curriculum">Curriculum</a>
+  <a class="sub" href="#config">Configuration</a>
+  <a class="sub" href="#seeds">Runs and seeds</a>
+  <a class="sub" href="#checkpoints">Checkpoints &amp; provenance</a>
+  <a class="group" href="#evaluation">Evaluation protocol</a>
+  <a class="group" href="#application">The application</a>
+  <a class="group" href="#walkthrough">Code walkthrough</a>
+  <a class="group" href="#references">References</a>
+</nav>
+
+<main>
+
+<!-- ============ OVERVIEW ============ -->
+<section id="overview">
+  <p class="kicker">Overview</p>
+  <h1 class="sec">GuardianSwarm</h1>
+  <p>
+    GuardianSwarm trains a team of <b>three quadrotor defenders</b> to protect a
+    city street from <b>three intruder drones</b> that try to reach protected
+    rooftop assets. Everything runs in a high-fidelity quadrotor simulator, and
+    the trained policies can be replayed interactively in a web application.
+  </p>
+  <p>
+    Three reinforcement-learning algorithms are implemented from first
+    principles, trained with identical environments, observations and
+    interaction budgets, and compared against non-learned baselines:
+  </p>
+  <ul>
+    <li><b>IPPO</b> — independent proximal policy optimization: each defender learns its own actor and critic.</li>
+    <li><b>MAPPO</b> — centralized training with a policy that is shared or per-agent, while actors remain decentralized at inference.</li>
+    <li><b>MANSAC</b> — a multi-agent SAC-family method: off-policy, three stochastic actors, per-agent twin-Q critics and a shared replay buffer.</li>
+  </ul>
+  <p>
+    Each algorithm ships <b>three trained variants</b> (validation-selected and
+    final-step policies of a completed 250k run, plus a shorter DAgger
+    warm-start variant), for a total of nine pre-trained policies in
+    <code>checkpoints/</code>.
+  </p>
+  <p>
+    This document explains the entire system — the simulator rules, the reward
+    function, every algorithm, the training and evaluation protocols, the two
+    alternative research directions that were explored (Option A and Option B),
+    and what every file in the repository does.
+  </p>
+</section>
+
+<!-- ============ QUICK START ============ -->
+<section id="quickstart">
+  <p class="kicker">Quick start</p>
+  <h1 class="sec">Setting up and running the system</h1>
+  <p>Target: Linux x86-64, Python 3.10–3.12.</p>
+  <pre><code>python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install torch
+python -m pip install -r requirements.txt
+python scripts/preflight.py</code></pre>
+  <p>
+    PyTorch is installed separately because the correct wheel depends on the
+    operating system and the CUDA version. On SageMaker,
+    <code>bash scripts/setup_sagemaker.sh</code> reuses the image's PyTorch and
+    rejects macOS and non-x86-64 systems (<code>pybullet==3.2.7</code> cannot be
+    built against the current Apple SDK).
+  </p>
+  <h3>Run the interactive application</h3>
+  <pre><code>bash run_gui.sh</code></pre>
+  <p>Open <a href="http://localhost:8501">http://localhost:8501</a>.</p>
+  <h3>Run the tests</h3>
+  <pre><code>python -m pytest -q</code></pre>
+  <h3>Evaluate and train from the command line</h3>
+  <pre><code>python evaluate.py --checkpoints checkpoints/*.pt --episodes 100 --seed-start 10000 --out results/holdout
+python scripts/run_experiments.py --stage smoke
+python scripts/run_experiments.py --stage main --seeds 11 22 33</code></pre>
+</section>
+
+<!-- ============ LAYOUT ============ -->
+<section id="layout">
+  <p class="kicker">Layout</p>
+  <h1 class="sec">Project layout</h1>
+  <table>
+    <tr><th>Path</th><th>Role</th></tr>
+    <tr><td><code>app.py</code></td><td>Interactive replay and evaluation application (Streamlit).</td></tr>
+    <tr><td><code>run_gui.sh</code></td><td>Application launcher.</td></tr>
+    <tr><td><code>swarm/</code></td><td>Library: environment, config, models, algorithms, evaluation, compatibility.</td></tr>
+    <tr><td><code>checkpoints/</code></td><td>The nine pre-trained policies and <code>INDEX.json</code> (hashes and provenance).</td></tr>
+    <tr><td><code>runs/</code></td><td>Training metadata: configs, logs, validation and update curves.</td></tr>
+    <tr><td><code>configs/</code></td><td>Training and evaluation presets (YAML).</td></tr>
+    <tr><td><code>train.py</code>, <code>evaluate.py</code>, <code>analyze.py</code></td><td>Command-line training, evaluation and analysis.</td></tr>
+    <tr><td><code>run_environment.py</code></td><td>Generate an offline replay and animated HTML from the command line.</td></tr>
+    <tr><td><code>scripts/</code></td><td>Experiment orchestration, preflight checks, SageMaker setup.</td></tr>
+    <tr><td><code>tests/</code></td><td>Unit tests, including a load-and-verify test for all nine policies.</td></tr>
+    <tr><td><code>docs/</code></td><td>Design notes and this documentation website.</td></tr>
+    <tr><td><code>archive/</code></td><td>Superseded checkpoints and optional evaluation files, kept for provenance.</td></tr>
+  </table>
+</section>
+
+<!-- ============ WORLD ============ -->
+<section id="world">
+  <p class="kicker">The world and the rules</p>
+  <h1 class="sec">The environment</h1>
+
+  <h2 id="arena">Arena and agents</h2>
+  <ul>
+    <li><b>Defenders:</b> three platform-style quadrotors (PyFlyt <code>QuadX</code>, Crazyflie model). They are the trained agents.</li>
+    <li><b>Intruders:</b> three scripted environment dynamics. They are never agent keys in the environment action set, and they are never learned.</li>
+    <li><b>Protected assets:</b> five public rooftop objects (POIs) with integer values 1–5. Intruders choose a target and fly toward it.</li>
+    <li><b>Obstacles:</b> twelve collidable building boxes plus six visual road corridors, defined in <code>swarm/map_config.py</code>.</li>
+  </ul>
+  <p>
+    The coordinate frame is world X/Y/Z in metres. X and Y are bounded by ±80 m;
+    altitude must stay within 0.5–50 m. Building boxes are collidable; roads,
+    windows, roof trims, target beacons and enlarged drone symbols are visual
+    only. The physics and aircraft model come from PyFlyt/Bullet.
+  </p>
+  <p class="note">
+    <b>Fixed slots.</b> Dead defenders keep fixed observation/action slots filled
+    with zeros and their losses are masked. This keeps neural-network input and
+    output dimensions constant instead of dynamically resizing them.
+  </p>
+
+  <h2 id="timing">Timing and controls</h2>
+  <p>
+    Each agent action is a four-vector <code>[ax, ay, ayaw, az]</code>, where every
+    component must be finite and within [-1,1]. The action maps to PyFlyt
+    <code>QuadX</code> mode 6 <b>world</b> velocities:
+  </p>
+  <pre><code>[8·ax, 8·ay, 1.2·ayaw, 3·az]   (m/s horizontal per axis, rad/s yaw, m/s vertical)</code></pre>
+  <p>
+    Physics runs at <b>240 Hz</b>, the flight controller at <b>120 Hz</b>. One
+    decision advances six control cycles = twelve physics ticks = <b>0.05 s</b>
+    (20 Hz decisions). With the default limit of 700 decisions, an episode lasts
+    at most <b>35 simulated seconds</b> and 8,400 physics ticks.
+  </p>
+
+  <h2 id="observations">Observations (86 features)</h2>
+  <p>
+    Each defender sees a local, bounded observation clipped to [-1,1]. Positions,
+    displacements and velocities are normalized so that large absolute values are
+    always inside [-1,1]. Invisible or inactive entities contribute seven zeros.
+  </p>
+  <table>
+    <tr><th>Slice (zero-based)</th><th>Count</th><th>Meaning</th></tr>
+    <tr><td><code>0:3</code></td><td>3</td><td>Own position / [80, 80, 50]</td></tr>
+    <tr><td><code>3:6</code></td><td>3</td><td>Own world velocity / [8, 8, 3]</td></tr>
+    <tr><td><code>6:41</code></td><td>35</td><td>Five other drones × 7 values (relative position, relative velocity, visibility flag)</td></tr>
+    <tr><td><code>41:61</code></td><td>20</td><td>Five assets × 4 values (relative XYZ, value / 5)</td></tr>
+    <tr><td><code>61:66</code></td><td>5</td><td>Weather one-hot: clear, windy, gusty, rain, fog</td></tr>
+    <tr><td><code>66:69</code></td><td>3</td><td>Current wind vector / 7.5</td></tr>
+    <tr><td><code>69:70</code></td><td>1</td><td>Elapsed fraction of the time limit</td></tr>
+    <tr><td><code>70:73</code></td><td>3</td><td>Defender identity one-hot</td></tr>
+    <tr><td><code>73:85</code></td><td>12</td><td>Three nearest obstacle surfaces × 4 (relative nearest-point XYZ, signed distance / 20 m)</td></tr>
+    <tr><td><code>85:86</code></td><td>1</td><td>Alive flag</td></tr>
+  </table>
+  <p>
+    Other drones are ordered intruder 0/1/2 then defenders excluding self.
+    Relative positions are divided by [160,160,50], relative velocities by
+    [16,16,6]. Actors never receive the intruders' hidden target IDs; central
+    critics receive the concatenation of the three 86-value observations (258
+    features), still without hidden intent. The sensor range is 65 m in
+    clear/windy conditions, 58.5 m in gusty, 48.75 m in rain and 32.5 m in fog.
+    Wind follows a seeded direction with a sinusoidal gust term; rain and fog
+    only shorten the sensing range.
+  </p>
+
+  <h2 id="behaviors">Intruder behaviors and scenarios</h2>
+  <p>
+    Intruders are scripted. They cruise at 34 m, descend only above their target
+    roof, and taper horizontal speed near the target. Four behaviors exist:
+  </p>
+  <table>
+    <tr><th>Behavior</th><th>What it does</th></tr>
+    <tr><td><code>direct</code></td><td>Straight line to the sampled asset.</td></tr>
+    <tr><td><code>weave</code></td><td>Straight line plus sinusoidal lateral motion.</td></tr>
+    <tr><td><code>switch</code></td><td>Each target changes once after 5+i simulated seconds.</td></tr>
+    <tr><td><code>evasive</code></td><td>Adds local avoidance away from defenders within 15 m.</td></tr>
+  </table>
+  <p>
+    These are held-out scripted stress tests; no adversarial intruder learning is
+    involved. The evaluation scenarios select from them:
+  </p>
+  <table>
+    <tr><th>Scenario</th><th>Definition</th></tr>
+    <tr><td><code>standard</code></td><td>Random weather, south spawn, direct behavior.</td></tr>
+    <tr><td><code>clear</code> / <code>fog</code> / <code>gusty</code></td><td>Conditional weather slices (all seen during training).</td></tr>
+    <tr><td><code>unseen_spawns</code></td><td>Intruders start from east, west or north edges instead of south.</td></tr>
+    <tr><td><code>weave</code> / <code>target_switch</code> / <code>evasive</code></td><td>Held-out scripted behaviors.</td></tr>
+    <tr><td><code>one_intruder</code></td><td>Single intruder (optional diagnostic).</td></tr>
+  </table>
+
+  <h2 id="episode">Episode flow and termination</h2>
+  <ul>
+    <li><b>Interception:</b> the swept distance between an intruder and any living defender drops to ≤ 3 m (capture).</li>
+    <li><b>Breach:</b> the intruder reaches within 4 m of its current roof target.</li>
+    <li>Capture takes precedence if both occur in the same interval. Swept distances between decision endpoints avoid missed crossings.</li>
+    <li><b>Intruder crashes are failures, never interceptions.</b> Building, ground, drone and boundary contacts retire the offending drone(s).</li>
+    <li>Resolved drones are parked outside the map and removed from collision processing.</li>
+    <li>The episode terminates when all intruders are resolved or no defenders remain; otherwise it truncates at the 700-step limit.</li>
+  </ul>
+</section>
+
+<!-- ============ REWARD ============ -->
+<section id="reward">
+  <p class="kicker">Shaping the learning signal</p>
+  <h1 class="sec">Reward design (v4)</h1>
+  <p>
+    Per decision and per living defender, the reward combines costs, shaping and
+    event rewards. The shipped runs use <b>reward version v4</b> with the safety
+    filter enabled.
+  </p>
+  <h3>Per-step terms</h3>
+  <table>
+    <tr><th>Term</th><th>Value</th><th>Purpose</th></tr>
+    <tr><td>Time cost</td><td>−0.002</td><td>Encourage decisive behaviour.</td></tr>
+    <tr><td>Effort cost</td><td>−0.002 × mean(a²)</td><td>Discourage wasteful control effort.</td></tr>
+    <tr><td>Distance shaping</td><td>0.03 × clip(Δd, −2, 2)</td><td>Reward closing distance to the nearest visible intruder, credited to the defender's own movement.</td></tr>
+    <tr><td>Predicted progress</td><td>+0.015 × clip(progress, −2, 2)</td><td>v4: 1.5 s short-horizon intercept prediction rewards movement toward a predicted intercept point.</td></tr>
+    <tr><td>Risk penalties</td><td>−0.03 × (building² + ground² + edge² + ceiling²)</td><td>Discourage proximity to hazards before they cause a flight failure.</td></tr>
+    <tr><td>Safety correction</td><td>−0.012 × magnitude</td><td>Charges when the safety filter must override the proposed action.</td></tr>
+  </table>
+  <h3>Event rewards</h3>
+  <table>
+    <tr><th>Event</th><th>Reward</th></tr>
+    <tr><td>Team interception</td><td>+5 × (target value / 5) to <b>every</b> defender</td></tr>
+    <tr><td>Team breach</td><td>−5 × (target value / 5) to <b>every</b> defender</td></tr>
+    <tr><td>Individual flight failure</td><td>−3 to that defender</td></tr>
+    <tr><td>All defenders lost</td><td>−3 to each defender, plus the sum of the remaining live intruders' target values (v3/v4)</td></tr>
+  </table>
+  <p>
+    Two details matter:
+  </p>
+  <ul>
+    <li><b>v4 only credits visible intruders.</b> The same visible-active set is used
+    before and after the step, so a reward is not artificially triggered when an
+    intruder disappears.</li>
+    <li>The shaping is a practical progress heuristic, not a guaranteed
+    potential-based shaping (it is not assumed to be policy-invariant).</li>
+  </ul>
+  <p class="note">
+    <b>Safety filter.</b> When enabled, each proposed defender action is
+    projected so the next position stays inside an interior flight corridor
+    (±72 m, 27–42 m altitude). The projection is a one-step forecast with the
+    current velocity, and it counts a correction magnitude if the action had to
+    be changed.
+  </p>
+</section>
+
+<!-- ============ METRICS ============ -->
+<section id="metrics">
+  <p class="kicker">Measuring the task</p>
+  <h1 class="sec">Outcome metrics</h1>
+  <table>
+    <tr><th>Metric</th><th>Definition</th></tr>
+    <tr><td>Interception / breach / unresolved / intruder-failure rate</td><td>Each count divided by the initial active intruders; the four rates sum to one.</td></tr>
+    <tr><td>Weighted protection score</td><td>Captured target value ÷ all target value, counting failed and unresolved intruders in the denominator.</td></tr>
+    <tr><td>Asset protection rate</td><td>Fraction (1 − breached/5) of the five unique assets not breached, optionally value-weighted.</td></tr>
+    <tr><td>All-intercepted</td><td>Stricter episode-level success: every intruder intercepted.</td></tr>
+    <tr><td>Mean interception time</td><td>Conditional on successful interceptions; <b>null</b> when there are none (never a fictitious zero).</td></tr>
+    <tr><td>Collisions / flight failures</td><td>Contact pairs count once per episode; failures are attributed by reason (collision, boundary, ground, ceiling).</td></tr>
+    <tr><td>Coordination efficiency</td><td>1 − (steps with duplicate nearest-intruder assignments ÷ eligible assignment steps). A descriptive proxy, not proof of learned communication.</td></tr>
+    <tr><td>Episode length / simulated seconds / physics steps</td><td>Decision count, 0.05 s per decision, and the underlying physics tick count.</td></tr>
+  </table>
+  <p class="note">
+    <b>Reporting rule.</b> Asset-protection rates can look good when intruders
+    crash or time out, so every report shows the four intruder outcome rates
+    (intercepted / breached / unresolved / failed) alongside protection metrics.
+  </p>
+</section>
+
+<!-- ============ ALGORITHMS ============ -->
+<section id="algorithms">
+  <p class="kicker">The learners</p>
+  <h1 class="sec">Algorithms</h1>
+  <p>
+    Every network is built from small, fully connected stacks with tanh
+    activations, orthogonal initialization and clipped gradients. Actions are
+    samples from a diagonal Gaussian that is passed through a tanh squash so the
+    outputs lie in [-1,1]. The log-probability includes the Jacobian correction.
+  </p>
+
+  <h2 id="network">Network architecture</h2>
+  <pre><code>def mlp(input_dim, output_dim, hidden=128):
+    # Linear(128) -> Tanh -> Linear(128) -> Tanh -> Linear(output)
+    # orthogonal init (gain √2); last layer gain 0.01 for 4-dim outputs
+
+class Actor:
+    mean = mlp(OBS_DIM, 4, hidden)           # deterministic part
+    log_std = Parameter(log σ, init -0.5)     # or state-dependent MLP
+    # sample: raw ~ N(mean, exp(log_std)), action = tanh(raw)
+    # log_prob adds 2·(log2 − raw − softplus(−2·raw)) per dimension</code></pre>
+  <p>
+    The policy is a <b>tanh-squashed diagonal Gaussian</b>: a raw sample is drawn
+    and squashed, and the change-of-variables correction keeps the density exact.
+    Deterministic evaluation uses <code>tanh(mean)</code>.
+  </p>
+
+  <h2 id="ippo">IPPO — independent PPO</h2>
+  <p>
+    IPPO (independent proximal policy optimization) gives each defender its own
+    actor and its own value network over that defender's local observation. It is
+    on-policy: a rollout of joint transitions is collected, generalized
+    advantage estimation (GAE) is computed per agent, and each agent updates its
+    own network:
+  </p>
+  <ul>
+    <li>Advantages are <b>normalized per agent</b> across the valid rollout samples.</li>
+    <li>The clipped policy objective keeps updates inside a trust region (<code>clip</code> 0.2).</li>
+    <li>A clipped value loss bounds value updates; entropy is added for exploration.</li>
+    <li>KL divergence against the old policy triggers early stopping.</li>
+    <li>GAE bootstraps at time limits using the next observation, but never carries
+    the trace through a true terminal or a defender failure.</li>
+  </ul>
+  <p>
+    Defaults for the shipped 250k runs: 5 PPO epochs, minibatch 256, entropy
+    coefficient 0.002, value coefficient 0.5, gradient norm 0.5, learning rate
+    3e-4 (actor 1.2e-4), gamma 0.997, lambda 0.97.
+  </p>
+
+  <h2 id="mappo">MAPPO — shared-individual (v8)</h2>
+  <p>
+    With <code>shared_policy: true</code>, the factory selects
+    <code>SharedMAPPO</code> (variant <code>shared_individual_v8</code>): the
+    three defenders share <b>one actor</b>, while a centralized critic emits one
+    value per defender from the concatenated 258-value joint observation.
+  </p>
+  <ul>
+    <li>GAE uses a <b>blend of individual and team reward</b>:
+    75% of each defender's own reward plus 25% of the team-mean reward
+    (<code>individual_reward_weight: 0.75</code>).</li>
+    <li>The value output is normalized with running target statistics using an
+    output-preserving affine rescaling of the last layer.</li>
+    <li>Actor updates use only living agents' samples; the critic learns the
+    continuing episode, including events that happen after an individual drone
+    has failed.</li>
+    <li>Actors remain fully decentralized at inference time —
+    centralized training, decentralized execution (CTDE).</li>
+  </ul>
+
+  <h2 id="mansac">MANSAC — multi-agent SAC variant</h2>
+  <p>
+    MANSAC is the project's label for an off-policy multi-agent comparison in
+    the family of soft actor-critic. It is deliberately implemented as an
+    explicitly described project variant, not attributed to a single canonical
+    paper. Structure:
+  </p>
+  <ul>
+    <li><b>Three stochastic actors</b> with state-dependent standard deviation.</li>
+    <li><b>Per-agent twin-Q critics</b> and <b>per-agent target twin-Q critics</b>
+    (clipped double Q to reduce overestimation).</li>
+    <li>One <b>joint replay buffer</b> (capacity 100,000) storing the 3-agent
+    joint transitions: observations, actions, rewards, next observations,
+    terminated flags, alive and next-alive masks.</li>
+    <li>Each Q network input is the 258-value joint observation concatenated
+    with the 12-value joint action (270 inputs).</li>
+  </ul>
+  <p>
+    For agent <i>i</i>, the update target is:
+  </p>
+  <pre><code>target = reward_i
+       + γ·(1−terminated)·next_alive
+         ·( min(Q¹, Q²)(next_obs, next_policy_actions)
+            − α_i·log π_i(own next action) )</code></pre>
+  <p>
+    where the other actors' next actions are <b>detached</b> (no gradient flows
+    through them) and the entropy convention is deliberately local (per-agent
+    temperature, not a joint sum). During an actor update the critic parameters
+    are frozen. Each temperature α_i is learned with a target entropy of −4 and
+    is clamped to keep α in a stable range; targets are updated with a Polyak
+    average (τ = 0.005). Warmup collects 2,000 steps of random actions; replay
+    batches train at 8 collected steps per update with 4 updates per batch.
+  </p>
+
+  <h2 id="mappo-v4">Shared-team MAPPO (Option A, variant v4)</h2>
+  <p>
+    With <code>shared_variant: shared_team_v4</code> the factory selects
+    <code>SharedTeamMAPPO</code>: one shared actor with a <b>single central team
+    critic</b> trained on the team return only. A defender therefore cannot be
+    credited for a failure caused by another defender.
+  </p>
+  <ul>
+    <li>GAE uses the pure team reward (<code>team_gae</code>), continuing through
+    an individual failure while actor updates use only living agents.</li>
+    <li>The critic normalizes its targets with the same running-statistics /
+    affine-rescaling scheme as the shared-individual variant.</li>
+    <li>Optional imitation term (<code>imitation_coef</code>) blends in a
+    teacher's actions — this is how it was warm-started under Option A.</li>
+  </ul>
+</section>
+
+<!-- ============ OPTION A ============ -->
+<section id="option-a">
+  <p class="kicker">Research direction A</p>
+  <h1 class="sec">Option A — DAgger warm-start</h1>
+  <p>
+    One alternative explored was to start learning from a scripted teacher
+    instead of random weights, following an imitation-learning strategy.
+  </p>
+  <ol>
+    <li><b>Behaviour cloning.</b> A rule-based pursuit teacher
+    (<code>v8_pursuit_teacher_actor_seed11.pt</code>) supervised an actor that
+    learned to imitate it from expert trajectories.</li>
+    <li><b>DAgger rounds.</b> The student was rolled out, the teacher relabeled
+    the visited states, and the student was refined over several rounds (the
+    round-3 bootstrap and best actors are preserved in <code>archive/checkpoints/</code>).</li>
+    <li><b>Warm-start.</b> The refined teacher acted as the initial policy for
+    short 12,288-transition reinforcement runs — producing the <b>v3</b>
+    variants (<code>ippo_v3</code>, <code>mansac_v3</code>) and the shared-team
+    MAPPO v4 checkpoint (<code>mappo_v3</code>).</li>
+  </ol>
+  <p>
+    The original v4 run used an imitation coefficient of 0.25. The teacher
+    pipeline is not required to <i>run</i> the trained policies, so it is kept
+    in the archive rather than as part of the active code; the bundled config
+    (<code>configs/mappo_shared_team_v4.yaml</code>) trains the shared-team
+    variant with <code>imitation_coef: 0</code>.
+  </p>
+</section>
+
+<!-- ============ OPTION B ============ -->
+<section id="option-b">
+  <p class="kicker">Research direction B</p>
+  <h1 class="sec">Option B — the hybrid approach</h1>
+  <p>
+    <b>Hybrid</b> here means combining the learned policy with a scripted
+    fallback at evaluation time. The Option B evaluator ran a trained policy,
+    but when the learned controller stalled it switched to a rule-based pursuit
+    fallback to keep the simulation moving and collect team statistics.
+  </p>
+  <ul>
+    <li>The resulting <b>team-evaluation JSON files</b>
+    (<code>optionb_ippo_s69001_n30.json</code>, <code>optionb_mansac_s69001_n30.json</code>)
+    report 30 episodes at seeds 69,001–69,030.</li>
+    <li>Both Option B runs happened to score <b>exactly 69/90 captures
+    (0.767)</b>. That agreement is the signature of the fallback doing the work
+    rather than the policy — which is why hybrid numbers are <b>not</b> pure
+    reinforcement-learning results and are kept out of the main comparison.</li>
+    <li><code>OptionB-Hybrid 2/reference/v8_mappo_250k.pt</code> was a byte-identical
+    copy of the V8 MAPPO final checkpoint, archived as
+    <code>hybrid_v8_mappo_250k_final.pt</code>.</li>
+    <li>Pure policy behaviour is obtained by running the primary policies
+    through <code>evaluate.py</code> instead.</li>
+  </ul>
+  <p class="note">
+    <b>Why the distinction matters.</b> A hybrid controller that rescues a weak
+    policy inflates protection numbers. The protocol therefore treats the
+    archived team evaluations as supporting evidence only, and re-runs every
+    headline metric with <code>evaluate.py</code> on the pure learned policy.
+  </p>
+</section>
+
+<!-- ============ TRAINING ============ -->
+<section id="training">
+  <p class="kicker">Reproducibility</p>
+  <h1 class="sec">Training</h1>
+
+  <h2 id="curriculum">Curriculum</h2>
+  <p>
+    The 250k runs use an absolute-step curriculum that keeps the observation and
+    action dimension fixed while changing only allowed environment fields
+    (weather, spawn jitter, attacker count):
+  </p>
+  <table>
+    <tr><th>Step range</th><th>Stage</th><th>Environment</th></tr>
+    <tr><td>0 – 49,999</td><td><code>one_intruder</code></td><td>Clear weather, 1 intruder, no spawn jitter</td></tr>
+    <tr><td>50,000 – 99,999</td><td><code>two_intruders</code></td><td>Clear weather, 2 intruders, jitter 4 m</td></tr>
+    <tr><td>100,000+</td><td><code>full</code></td><td>Random weather, 3 intruders, jitter 6 m (the base env)</td></tr>
+  </table>
+  <p>
+    Milestones are absolute steps, not episode counts, so a different rollout
+    budget changes when stages switch. The curriculum is validated at load time:
+    milestones must increase, fields must be valid, and invalid curves raise a
+    <code>ValueError</code>.
+  </p>
+
+  <h2 id="config">Configuration</h2>
+  <p>Every experiment is fully described by a YAML with <code>env</code> and
+  <code>train</code> sections. Key settings for the shipped 250k recipe
+  (<code>configs/main.yaml</code>):</p>
+  <table>
+    <tr><th>Section</th><th>Setting</th><th>Value</th></tr>
+    <tr><td rowspan="5">env</td><td>reward_version</td><td>v4</td></tr>
+    <tr><td>shaping_scale</td><td>0.12</td></tr>
+    <tr><td>safety_filter</td><td>true</td></tr>
+    <tr><td>weather / spawn_mode</td><td>random / south</td></tr>
+    <tr><td>max_steps</td><td>700</td></tr>
+    <tr><td rowspan="9">train</td><td>total_steps</td><td>250,000</td></tr>
+    <tr><td>gamma / gae_lambda</td><td>0.997 / 0.97</td></tr>
+    <tr><td>lr / actor_lr</td><td>3e-4 / 1.2e-4</td></tr>
+    <tr><td>hidden / ppo_epochs / minibatch_size</td><td>128 / 5 / 256</td></tr>
+    <tr><td>clip / target_kl / entropy / value</td><td>0.2 / 0.03 / 0.002 / 0.5</td></tr>
+    <tr><td>replay_capacity / batch_size</td><td>100,000 / 256 (MANSAC)</td></tr>
+    <tr><td>sac_collect_steps / updates_per_collect</td><td>8 / 4 (MANSAC)</td></tr>
+    <tr><td>alpha / tau</td><td>0.2 / 0.005 (MANSAC)</td></tr>
+    <tr><td>individual_reward_weight</td><td>0.75 (shared MAPPO)</td></tr>
+  </table>
+  <p>
+    The Option A 12k recipe (<code>configs/mappo_shared_team_v4.yaml</code>)
+    differs: shaping 0.03, gamma 0.997 / lambda 0.99, lr 1e-4 / actor_lr 5e-5,
+    3 PPO epochs, and no curriculum. The exact settings of every shipped run are
+    recorded in <code>runs/&lt;...&gt;/config.json</code>.
+  </p>
+
+  <h2 id="seeds">Runs and seeds</h2>
+  <ul>
+    <li>Staged run plan: <b>smoke</b> (256 steps) → <b>pilot</b> (10,000) →
+    <b>main</b> (250,000; seeds 11, 22, 33) → <b>test</b> (frozen validation-selected
+    policies on held-out episodes).</li>
+    <li>Validation uses seeds 20,000+; final evaluation uses 10,000–19,999.</li>
+    <li>Training seeds map to disjoint large integer blocks per seed and worker.</li>
+    <li>Checkpoint selection is maximum validation weighted protection; ties keep
+    the first checkpoint.</li>
+    <li>Scenarios share episode seeds across methods so results are paired.</li>
+  </ul>
+
+  <h2 id="checkpoints">Checkpoints and provenance</h2>
+  <table>
+    <tr><th>Algorithm</th><th>v1 (best)</th><th>v2 (final)</th><th>v3 (Option A)</th></tr>
+    <tr><td>IPPO</td><td>102,400 steps · 0.161</td><td>250,000 steps · 0.161</td><td>6,144 steps · 0.230</td></tr>
+    <tr><td>MAPPO</td><td>40,960 steps · 0.133</td><td>250,000 steps · 0.133</td><td>3,072 steps · 0.192</td></tr>
+    <tr><td>MANSAC</td><td>194,560 steps · 0.043</td><td>250,000 steps · 0.043</td><td>12,288 steps · 0.000</td></tr>
+  </table>
+  <p>
+    Scores are the validation weighted-protection metric used for checkpoint
+    selection (validation seeds 20,000+). The nine files live in
+    <code>checkpoints/</code>; <code>INDEX.json</code> records each policy's
+    training step, seed, source run, original path and SHA-256.
+  </p>
+  <p>
+    Checkpoints use a versioned schema. The shipped files are
+    <b>inference checkpoints</b>: policy weights plus full provenance (config,
+    algorithm, step, seed, best score, source manifest and an observation
+    signature), with optimizer moments and replay buffers stripped because they
+    are only needed to resume training. Resumable training checkpoints are
+    written separately under <code>runs/</code>.
+  </p>
+  <p class="note">
+    <b>Compatibility check.</b> <code>swarm/compat.py</code> decides whether a
+    checkpoint can be evaluated against the current source. It compares the
+    observation builder and action spaces (the stored <code>observation_signature</code>)
+    and the architecture files (<code>config.py</code>, <code>map_config.py</code>,
+    <code>models.py</code>), and then loads the weights strictly. Code changes
+    that cannot affect what a frozen policy observes or does do not block
+    evaluation.
+  </p>
+</section>
+
+<!-- ============ EVALUATION ============ -->
+<section id="evaluation">
+  <p class="kicker">Structured comparison</p>
+  <h1 class="sec">Evaluation protocol</h1>
+  <pre><code>python evaluate.py \
+  --checkpoints checkpoints/*.pt \
+  --episodes 100 \
+  --seed-start 10000 \
+  --out results/holdout
+
+python analyze.py \
+  --input results/holdout/episodes.csv \
+  --runs runs/main/ippo/seed_11 runs/main/mappo/seed_11 runs/main/mansac/seed_11 \
+  --out results/analysis</code></pre>
+  <ul>
+    <li>Each policy is evaluated in the environment it was trained in; pass
+    <code>--config</code> to force one shared environment for all policies.</li>
+    <li>Output folders are never overwritten — a new <code>--out</code> each time.</li>
+    <li>Every episode row records the policy, algorithm, training seed and step,
+    scenario, episode seed and the checkpoint SHA-256, so results stay
+    traceable.</li>
+    <li><code>analyze.py</code> groups by policy and scenario, reports means with
+    95% t-intervals, and computes <b>paired effect sizes</b> between algorithms
+    only at matched training seeds, training budgets and episode seeds.</li>
+    <li>Reinforcement-learning replicates are separately trained seeds; hundreds
+    of test episodes are <b>not</b> counted as independent training replicates.</li>
+    <li>Mean interception time stays null when no interception occurred.</li>
+  </ul>
+  <p>
+    Three baselines are available: <b>random actions</b>, <b>hover</b>, and a
+    <b>local-observation pure pursuit</b> with a public-asset patrol fallback.
+    Pursuit is neither RL nor an omniscient policy.
+  </p>
+</section>
+
+<!-- ============ APPLICATION ============ -->
+<section id="application">
+  <p class="kicker">The interactive interface</p>
+  <h1 class="sec">The application</h1>
+  <p>
+    <code>app.py</code> is a Streamlit application that loads any of the nine
+    policies (plus the three baselines), runs one episode in the simulator, and
+    presents it as an interactive 3D replay.
+  </p>
+  <ul>
+    <li><b>Simulation replay tab:</b> headline metrics (intercepted, breached,
+    unresolved, weighted protection, collisions), a 3D scene with defenders and
+    intruders, a frame slider, and <b>auto-play controls</b> — Play, Pause,
+    Restart and playback speed — that run the replay automatically, with
+    rotation and zoom preserved during playback. Replay data (JSON) and an
+    animated offline HTML export can be downloaded.</li>
+    <li><b>Policies &amp; training tab:</b> the nine-policy inventory, live
+    training curves from <code>runs/*/updates.jsonl</code>, and evaluation
+    summaries from <code>results/</code>.</li>
+    <li><b>Environment details tab:</b> concise description of the arena,
+    observations, controls and algorithms shown in the simulation.</li>
+  </ul>
+  <p>
+    Under the hood, the application reuses the same library as the command line:
+    <code>swarm.evaluation.load_policy</code> loads and verifies a checkpoint,
+    <code>run_episode</code> runs it, and <code>swarm.visualization</code>
+    builds the animated figure. The auto-play engine is a small Streamlit timer
+    fragment that advances the frame index and re-renders the chart through the
+    normal full-app path.
+  </p>
+</section>
+
+<!-- ============ CODE WALKTHROUGH ============ -->
+<section id="walkthrough">
+  <p class="kicker">Reading the code</p>
+  <h1 class="sec">Code walkthrough</h1>
+  <h3><code>swarm/config.py</code></h3>
+  <p>Defines <code>OBS_DIM = 86</code>, an <code>EnvConfig</code> dataclass that
+  validates every environment setting at load time, <code>load_config</code>
+  for YAML presets, and the <code>SCENARIOS</code> dictionary that maps scenario
+  names to environment overrides.</p>
+  <h3><code>swarm/map_config.py</code></h3>
+  <p>The fixed city: five protected asset specifications (name, position, value,
+  color) and twelve building boxes used by the collider and visualization.</p>
+  <h3><code>swarm/env.py</code></h3>
+  <p><code>GuardianSwarmEnv</code> implements the PettingZoo parallel API. It
+  owns the physics (PyFlyt), the intruder scripts, the observation builder
+  (<code>_observations</code>), obstacle features, the reward computation,
+  outcome bookkeeping (interception/breach/failure), the safety filter hook,
+  metrics (<code>episode_metrics</code>) and frame snapshots for replay.</p>
+  <h3><code>swarm/models.py</code></h3>
+  <p><code>mlp</code>, the tanh-squashed diagonal-Gaussian <code>Actor</code>, and the
+  double-head <code>TwinQ</code> critic.</p>
+  <h3><code>swarm/algorithms.py</code></h3>
+  <p>The on-policy <code>PPO</code> (independent IPPO and default MAPPO variants),
+  the <code>Replay</code> buffer, the off-policy <code>MANSAC</code>, the shared
+  <code>gae</code>/<code>checked_step</code> utilities, and the
+  <code>make_algorithm</code> factory that dispatches to the shared-MAPPO
+  classes by variant.</p>
+  <h3><code>swarm/shared_mappo.py</code></h3>
+  <p><code>SharedMAPPO</code> (shared actor, three individual critic heads,
+  blended 75/25 GAE) and <code>SharedTeamMAPPO</code> (shared actor, one team
+  critic, team GAE, optional imitation term), including the running value
+  normalizers.</p>
+  <h3><code>swarm/curriculum.py</code></h3>
+  <p><code>stage_for_step</code> resolves absolute-step curriculum stages and
+  validates them.</p>
+  <h3><code>swarm/evaluation.py</code></h3>
+  <p><code>load_policy</code> (verified checkpoint loading), <code>run_episode</code>
+  (one episode with optional recording and video), the pursuit/random/hover
+  baseline policies, and the file hashing helper.</p>
+  <h3><code>swarm/compat.py</code></h3>
+  <p>The semantic checkpoint-compatibility check described under Training.</p>
+  <h3><code>swarm/visualization.py</code></h3>
+  <p>The offline 3D replay: static city, moving drones with trail lines, and a
+  frame-animated figure with its own play/slider controls.</p>
+  <h3><code>swarm/checkpoints.py</code></h3>
+  <p>The registry describing the nine policies — algorithm, variant, recipe,
+  steps, seed, best validation score and source run — shared by the application
+  and the evaluation CLI.</p>
+  <h3>Entry points</h3>
+  <p><code>train.py</code> runs and resumes training with provenance
+  (config, package versions, source manifest); <code>evaluate.py</code> produces
+  episode tables, metric plots and replays; <code>analyze.py</code> computes
+  summaries, intervals, learning curves and paired comparisons;
+  <code>run_environment.py</code> writes an offline replay without the GUI;
+  <code>scripts/run_experiments.py</code> orchestrates the staged plan;
+  <code>scripts/preflight.py</code> checks the environment.</p>
+</section>
+
+<!-- ============ REFERENCES ============ -->
+<section id="references">
+  <p class="kicker">Sources</p>
+  <h1 class="sec">References</h1>
+  <ul>
+    <li>Schulman et al. (2017), <em>Proximal Policy Optimization Algorithms</em> — arxiv.org/abs/1707.06347</li>
+    <li>Yu et al. (2022), <em>The Surprising Effectiveness of PPO in Cooperative, Multi-Agent Games</em> — arxiv.org/abs/2103.01955</li>
+    <li>Haarnoja et al. (2018), <em>Soft Actor-Critic</em> — arxiv.org/abs/1801.01290</li>
+    <li>Tai et al. (2023), <em>PyFlyt — A high-fidelity simulator for aerial vehicles</em> — arxiv.org/abs/2304.01305</li>
+    <li>PyFlyt QuadX mode documentation — taijunjet.com/PyFlyt</li>
+    <li>PettingZoo Parallel API — pettingzoo.farama.org</li>
+  </ul>
+  <p class="note">
+    The algorithms described here are project-specific implementations built on
+    these foundational methods; the underlying methods and the adaptations made
+    for this system are kept distinct throughout the documentation.
+  </p>
+</section>
+
+</main>
+
+<script>
+  const links=[...document.querySelectorAll('#nav a')];
+  const sections=links.map(a=>document.querySelector(a.getAttribute('href')));
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        links.forEach(l=>l.classList.remove('active'));
+        const link=document.querySelector('#nav a[href="#'+e.target.id+'"]');
+        if(link)link.classList.add('active');
+      }
+    });
+  },{rootMargin:'-70px 0px -65% 0px'});
+  sections.forEach(s=>{if(s)observer.observe(s)});
+</script>
+</body>
+</html>

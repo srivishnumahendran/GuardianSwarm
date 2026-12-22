@@ -1,0 +1,198 @@
+ippo: all three actors initialized from DAgger mean weights
+pybullet build time: Jan 29 2025 23:16:28
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+CURRICULUM initial stage=full; validation uses full environment
+{"step": 512, "updates": 1, "elapsed_seconds": 9.214881882071495, "training_stage_at_step": "full", "steps_per_second": 55.562296571174606, "policy_loss": -0.01250443309545517, "value_loss": 0.07144532427191734, "entropy": -5.480132007598877, "approx_kl": 0.011185309616848826, "grad_norm": 7.4341991424560545}
+IPPO |#-----------------------------|   4.2% | 512/12,288 steps | elapsed 00:00:09 | ETA 00:03:32 | 55.5 steps/s
+{"step": 1024, "updates": 2, "elapsed_seconds": 13.956596732139587, "training_stage_at_step": "full", "steps_per_second": 73.37032226788556, "policy_loss": 0.001800190657377243, "value_loss": 0.4648343738582399, "entropy": -2.0165037314097085, "approx_kl": 0.017292147075446945, "grad_norm": 8.697985940509373}
+IPPO |##----------------------------|   8.3% | 1,024/12,288 steps | elapsed 00:00:13 | ETA 00:02:33 | 73.4 steps/s
+{"step": 1536, "updates": 3, "elapsed_seconds": 18.709499560296535, "training_stage_at_step": "full", "steps_per_second": 82.09733216272383, "policy_loss": -0.004012135850886504, "value_loss": 0.07660281633337339, "entropy": -1.660496473312378, "approx_kl": 0.00792208982942005, "grad_norm": 5.992801825205485}
+IPPO |###---------------------------|  12.5% | 1,536/12,288 steps | elapsed 00:00:18 | ETA 00:02:10 | 82.1 steps/s
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+{"step": 2048, "updates": 4, "elapsed_seconds": 23.682189278304577, "training_stage_at_step": "full", "steps_per_second": 86.4784913224297, "policy_loss": -0.00642286686019765, "value_loss": 2.580942001607683, "entropy": -3.4973336590660944, "approx_kl": 0.007570480436293615, "grad_norm": 8.498639398150974, "mean_return": 8.348618129896058, "interception_rate": 0.8333333333333333}
+IPPO |#####-------------------------|  16.7% | 2,048/12,288 steps | elapsed 00:00:23 | ETA 00:01:58 | 86.5 steps/s
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+{"step": 2560, "updates": 5, "elapsed_seconds": 28.681312441825867, "training_stage_at_step": "full", "steps_per_second": 89.25672439824477, "policy_loss": -0.005852413260274463, "value_loss": 2.3962785270478992, "entropy": -4.218061168988545, "approx_kl": 0.007251805768141316, "grad_norm": 8.360083871417576, "mean_return": 2.1265863827281026, "interception_rate": 0.41666666666666663}
+IPPO |######------------------------|  20.8% | 2,560/12,288 steps | elapsed 00:00:28 | ETA 00:01:48 | 89.2 steps/s
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+{"step": 3072, "updates": 6, "elapsed_seconds": 33.41459184139967, "training_stage_at_step": "full", "steps_per_second": 91.93588281972922, "policy_loss": -0.0014599230036967331, "value_loss": 0.32343865517112946, "entropy": -4.137661311361525, "approx_kl": 0.006933682223057581, "grad_norm": 7.57295478714837, "mean_return": 2.1265863827281026, "interception_rate": 0.41666666666666663}
+IPPO |#######-----------------------|  25.0% | 3,072/12,288 steps | elapsed 00:01:40 | ETA 00:05:01 | 30.6 steps/s
+{"step": 3584, "updates": 7, "elapsed_seconds": 105.20925004780293, "training_stage_at_step": "full", "steps_per_second": 34.06544575093513, "policy_loss": -0.004007514410962661, "value_loss": 0.4501967777808507, "entropy": -1.7310824924045138, "approx_kl": 0.007466250804201182, "grad_norm": 6.668592863612705, "mean_return": 2.1265863827281026, "interception_rate": 0.41666666666666663}
+IPPO |########----------------------|  29.2% | 3,584/12,288 steps | elapsed 00:01:45 | ETA 00:04:15 | 34.1 steps/s
+{"step": 4096, "updates": 8, "elapsed_seconds": 109.92669675499201, "training_stage_at_step": "full", "steps_per_second": 37.261194240460895, "policy_loss": -0.0011552638995150726, "value_loss": 0.9259722597069211, "entropy": -1.4232787986596425, "approx_kl": 0.00923624929661552, "grad_norm": 8.467870394388834, "mean_return": 2.1265863827281026, "interception_rate": 0.41666666666666663}
+IPPO |##########--------------------|  33.3% | 4,096/12,288 steps | elapsed 00:01:49 | ETA 00:03:39 | 37.3 steps/s
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+{"step": 4608, "updates": 9, "elapsed_seconds": 114.86757281422615, "training_stage_at_step": "full", "steps_per_second": 40.11576014975488, "policy_loss": -0.00795846042985266, "value_loss": 1.53441152789376, "entropy": -3.89925462549383, "approx_kl": 0.009812124327502468, "grad_norm": 7.388423746282404, "mean_return": -1.4283345161210068, "interception_rate": 0.3333333333333333}
+IPPO |###########-------------------|  37.5% | 4,608/12,288 steps | elapsed 00:01:54 | ETA 00:03:11 | 40.1 steps/s
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+{"step": 5120, "updates": 10, "elapsed_seconds": 119.90846741199493, "training_stage_at_step": "full", "steps_per_second": 42.699236430135755, "policy_loss": -0.006425892830722862, "value_loss": 0.8481593728065491, "entropy": -2.861015591356489, "approx_kl": 0.008600000874139369, "grad_norm": 7.136537551879883, "mean_return": -3.345796308989193, "interception_rate": 0.29166666666666663}
+IPPO |############------------------|  41.7% | 5,120/12,288 steps | elapsed 00:01:59 | ETA 00:02:47 | 42.7 steps/s
+{"step": 5632, "updates": 11, "elapsed_seconds": 124.68496113270521, "training_stage_at_step": "full", "steps_per_second": 45.16984204699496, "policy_loss": -0.007898592027939029, "value_loss": 1.928251153892941, "entropy": -3.275625467300415, "approx_kl": 0.0069480821386807496, "grad_norm": 7.513991832733154, "mean_return": -3.345796308989193, "interception_rate": 0.29166666666666663}
+IPPO |#############-----------------|  45.8% | 5,632/12,288 steps | elapsed 00:02:04 | ETA 00:02:27 | 45.2 steps/s
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+{"step": 6144, "updates": 12, "elapsed_seconds": 129.59253143519163, "training_stage_at_step": "full", "steps_per_second": 47.41013955015281, "policy_loss": -0.0032016788091924456, "value_loss": 1.7032349507013957, "entropy": -2.765441550148858, "approx_kl": 0.008026894867523678, "grad_norm": 7.939948850207859, "mean_return": -4.828900777039496, "interception_rate": 0.25925925925925924}
+IPPO |###############---------------|  50.0% | 6,144/12,288 steps | elapsed 00:03:14 | ETA 00:03:14 | 31.6 steps/s
+{"step": 6656, "updates": 13, "elapsed_seconds": 199.23322843760252, "training_stage_at_step": "full", "steps_per_second": 33.408081835528655, "policy_loss": -0.00307231272260348, "value_loss": 1.1595325999789767, "entropy": -2.074445996019575, "approx_kl": 0.005948131438344717, "grad_norm": 7.558946715460883, "mean_return": -4.828900777039496, "interception_rate": 0.25925925925925924}
+IPPO |################--------------|  54.2% | 6,656/12,288 steps | elapsed 00:03:19 | ETA 00:02:48 | 33.4 steps/s
+argv[0]=
+[A                             [A
+{"step": 7168, "updates": 14, "elapsed_seconds": 204.10974915325642, "training_stage_at_step": "full", "steps_per_second": 35.118361713422544, "policy_loss": -0.006648998707532883, "value_loss": 0.9559849070178138, "entropy": -2.771741204791599, "approx_kl": 0.006101545800144474, "grad_norm": 6.822983476850721, "mean_return": -4.767678476593366, "interception_rate": 0.26666666666666666}
+IPPO |#################-------------|  58.3% | 7,168/12,288 steps | elapsed 00:03:24 | ETA 00:02:25 | 35.1 steps/s
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+{"step": 7680, "updates": 15, "elapsed_seconds": 209.36593837291002, "training_stage_at_step": "full", "steps_per_second": 36.68218459834114, "policy_loss": -0.007146817942460378, "value_loss": 0.874670535326004, "entropy": -4.071999828020732, "approx_kl": 0.010162643894242743, "grad_norm": 7.384965631696913, "mean_return": -3.2522134055772676, "interception_rate": 0.3333333333333333}
+IPPO |##################------------|  62.5% | 7,680/12,288 steps | elapsed 00:03:29 | ETA 00:02:05 | 36.7 steps/s
+{"step": 8192, "updates": 16, "elapsed_seconds": 214.09269081056118, "training_stage_at_step": "full", "steps_per_second": 38.26380045476961, "policy_loss": -0.004397206370615297, "value_loss": 0.9931785828537412, "entropy": -3.563058336575826, "approx_kl": 0.005339057333508713, "grad_norm": 7.231148348914252, "mean_return": -3.2522134055772676, "interception_rate": 0.3333333333333333}
+IPPO |####################----------|  66.7% | 8,192/12,288 steps | elapsed 00:03:34 | ETA 00:01:47 | 38.3 steps/s
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+{"step": 8704, "updates": 17, "elapsed_seconds": 219.10808417201042, "training_stage_at_step": "full", "steps_per_second": 39.72468671291443, "policy_loss": -0.0024616547549764314, "value_loss": 1.6405188971095614, "entropy": -3.670791851149665, "approx_kl": 0.0074977646452478236, "grad_norm": 7.587831470701429, "mean_return": -3.2139554429323534, "interception_rate": 0.33333333333333326}
+IPPO |#####################---------|  70.8% | 8,704/12,288 steps | elapsed 00:03:39 | ETA 00:01:30 | 39.7 steps/s
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+{"step": 9216, "updates": 18, "elapsed_seconds": 223.9318007156253, "training_stage_at_step": "full", "steps_per_second": 41.15538735699067, "policy_loss": -0.002846785355359316, "value_loss": 1.6447734435399373, "entropy": -2.259452395968967, "approx_kl": 0.010344856082358293, "grad_norm": 8.54700395796034, "mean_return": -2.982233444765944, "interception_rate": 0.3333333333333333}
+IPPO |######################--------|  75.0% | 9,216/12,288 steps | elapsed 00:04:52 | ETA 00:01:37 | 31.5 steps/s
+argv[0]=
+[A                             [A
+{"step": 9728, "updates": 19, "elapsed_seconds": 297.423202291131, "training_stage_at_step": "full", "steps_per_second": 32.707602920897216, "policy_loss": -0.004737578003722078, "value_loss": 0.1221556350150529, "entropy": -4.2193786957684685, "approx_kl": 0.006134781849515789, "grad_norm": 6.6540630705216355, "mean_return": -3.346302341563838, "interception_rate": 0.3333333333333333}
+IPPO |#######################-------|  79.2% | 9,728/12,288 steps | elapsed 00:04:57 | ETA 00:01:18 | 32.7 steps/s
+{"step": 10240, "updates": 20, "elapsed_seconds": 302.19772857427597, "training_stage_at_step": "full", "steps_per_second": 33.88509916441397, "policy_loss": -0.0049540882723199, "value_loss": 0.5952860729561912, "entropy": -2.0469517442915173, "approx_kl": 0.01261587400868949, "grad_norm": 7.399167537689209, "mean_return": -3.346302341563838, "interception_rate": 0.3333333333333333}
+IPPO |#########################-----|  83.3% | 10,240/12,288 steps | elapsed 00:05:02 | ETA 00:01:00 | 33.9 steps/s
+argv[0]=
+[A                             [A
+{"step": 10752, "updates": 21, "elapsed_seconds": 307.0668710619211, "training_stage_at_step": "full", "steps_per_second": 35.01517426095706, "policy_loss": -0.0031095739040109846, "value_loss": 0.5789317836364111, "entropy": -2.2629548443688288, "approx_kl": 0.0069021928486310774, "grad_norm": 7.204264018270704, "mean_return": -2.978608533073368, "interception_rate": 0.35185185185185186}
+IPPO |##########################----|  87.5% | 10,752/12,288 steps | elapsed 00:05:07 | ETA 00:00:43 | 35.0 steps/s
+argv[0]=
+[A                             [A
+{"step": 11264, "updates": 22, "elapsed_seconds": 311.9970785602927, "training_stage_at_step": "full", "steps_per_second": 36.102902155294565, "policy_loss": -0.0034776199609041214, "value_loss": 0.3414478682809406, "entropy": -3.154557572470771, "approx_kl": 0.0068195958414839376, "grad_norm": 6.315260277854072, "mean_return": -3.0107354723564734, "interception_rate": 0.3508771929824561}
+IPPO |###########################---|  91.7% | 11,264/12,288 steps | elapsed 00:05:12 | ETA 00:00:28 | 36.1 steps/s
+argv[0]=
+[A                             [A
+{"step": 11776, "updates": 23, "elapsed_seconds": 316.9056630283594, "training_stage_at_step": "full", "steps_per_second": 37.15932333764002, "policy_loss": -0.005148604221176356, "value_loss": 3.871987968683243, "entropy": -2.7064611837267876, "approx_kl": 0.007947573569254018, "grad_norm": 7.401053607463837, "mean_return": -3.4313699808289853, "interception_rate": 0.3333333333333333}
+IPPO |############################--|  95.8% | 11,776/12,288 steps | elapsed 00:05:16 | ETA 00:00:13 | 37.2 steps/s
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+argv[0]=
+[A                             [A
+{"step": 12288, "updates": 24, "elapsed_seconds": 321.7962613478303, "training_stage_at_step": "full", "steps_per_second": 38.185651842355846, "policy_loss": -0.008222682505018182, "value_loss": 0.13659737507502237, "entropy": -4.538336899545458, "approx_kl": 0.010001681939077875, "grad_norm": 6.584456854396397, "mean_return": -3.494058636882431, "interception_rate": 0.31746031746031744}
+IPPO |##############################| 100.0% | 12,288/12,288 steps | elapsed 00:06:27 | ETA 00:00:00 | 31.7 steps/s
+completed: runs/comparison_ippo_s11_t12288/latest.pt

@@ -1,0 +1,307 @@
+{
+  "created_utc": "2026-10-31T02:36:09+00:00",
+  "description": "GuardianSwarm: IPPO, MAPPO and MANSAC with three training variants each",
+  "application": {
+    "entry_point": "run_gui.sh",
+    "file": "app.py",
+    "url": "http://localhost:8501"
+  },
+  "checkpoints": [
+    {
+      "file": "checkpoints/ippo_v1_independent_250k_best.pt",
+      "algorithm": "ippo",
+      "variation": "v1",
+      "training_steps": 102400,
+      "training_seed": 11,
+      "best_validation_score": 0.16060606060606059,
+      "variant": null,
+      "source_run": "runs/main/ippo/seed_11",
+      "size_bytes": 691596,
+      "sha256": "737b359f623c5c9258a3892c46f639ea6c1ef8b741c58571c802a6395166d28a",
+      "built_from": {
+        "original_path": "runs_archive/comparison_ippo_s11_t250000/best.pt",
+        "original_sha256": "93699864d05de221f4d52b23a9fd56c780f3880e8967e501509153ca027f68f1"
+      }
+    },
+    {
+      "file": "checkpoints/ippo_v2_independent_250k_final.pt",
+      "algorithm": "ippo",
+      "variation": "v2",
+      "training_steps": 250000,
+      "training_seed": 11,
+      "best_validation_score": 0.16060606060606059,
+      "variant": null,
+      "source_run": "runs/main/ippo/seed_11",
+      "size_bytes": 691705,
+      "sha256": "5e21263b247a6c9a5b6be131835481dbc0b84ca39e469c5e47f84c97c355a09d",
+      "built_from": {
+        "original_path": "runs_archive/comparison_ippo_s11_t250000/latest.pt",
+        "original_sha256": "9a2733fba7ce081b556baf37a652e4079c293fcef96c655b8c432aa0b904b12b"
+      }
+    },
+    {
+      "file": "checkpoints/ippo_v3_dagger_warmstart_12k_best.pt",
+      "algorithm": "ippo",
+      "variation": "v3",
+      "training_steps": 6144,
+      "training_seed": 11,
+      "best_validation_score": 0.22997835497835495,
+      "variant": null,
+      "source_run": "runs/optiona/ippo_dagger_12k_seed_11",
+      "size_bytes": 691648,
+      "sha256": "e97ed2b7cf9a1ab21b9372f04566dc56006c7c6c2d7c65dda322a59446dfe54a",
+      "built_from": {
+        "original_path": "runs 2/comparison_ippo_s11_t12288/best.pt",
+        "original_sha256": "ef02bdf5f66037482342e5eb8f24257731bcabc011c1b33d5e116c2301db5747"
+      }
+    },
+    {
+      "file": "checkpoints/mappo_v1_shared_individual_250k_best.pt",
+      "algorithm": "mappo",
+      "variation": "v1",
+      "training_steps": 40960,
+      "training_seed": 11,
+      "best_validation_score": 0.13333333333333333,
+      "variant": "shared_individual_v8",
+      "source_run": "runs/main/mappo/seed_11",
+      "size_bytes": 962137,
+      "sha256": "6e82eff18e5d0e972e06d41f67ef84c045ee9413f69092d2ab960bf016e65b7a",
+      "built_from": {
+        "original_path": "GuardianSwarm-v8-rl-only/runs/main/mappo_v8_rl_only_250k_seed_11/best.pt",
+        "original_sha256": "943a707c1660554c560e58d79c64fd6345f01039afc376094f6ddb18f2e3a19b"
+      }
+    },
+    {
+      "file": "checkpoints/mappo_v2_shared_individual_250k_final.pt",
+      "algorithm": "mappo",
+      "variation": "v2",
+      "training_steps": 250000,
+      "training_seed": 11,
+      "best_validation_score": 0.13333333333333333,
+      "variant": "shared_individual_v8",
+      "source_run": "runs/main/mappo/seed_11",
+      "size_bytes": 962195,
+      "sha256": "2ed2284917c4262aae28c60fd58149904369c057d8785c7237da3c23727ccfd3",
+      "built_from": {
+        "original_path": "GuardianSwarm-v8-rl-only/runs/main/mappo_v8_rl_only_250k_seed_11/latest.pt",
+        "original_sha256": "ef1d81330261a4551918c94b35d9220aab73d392b7ee67e1129bc08aa8fe8217"
+      }
+    },
+    {
+      "file": "checkpoints/mappo_v3_shared_team_v4_dagger_12k_best.pt",
+      "algorithm": "mappo",
+      "variation": "v3",
+      "training_steps": 3072,
+      "training_seed": 81,
+      "best_validation_score": 0.19227994227994227,
+      "variant": "shared_team_v4",
+      "source_run": "runs/optiona/mappo_shared_team_v4_12k_seed_81",
+      "size_bytes": 959431,
+      "sha256": "d150de19c9885ec828205ada3f1a375ded201fbc62f8b8f28136466f1c529102",
+      "built_from": {
+        "original_path": "GuardianSwarm-OptionA-MAPPO-Finetune-v1/runs/mappo_dagger_12288_seed_81/best.pt",
+        "original_sha256": "2b0d53c747406d5e34ba2a4ce28c8eeef4a3be3b4d35dd47bcb4acfb22c6dd56"
+      }
+    },
+    {
+      "file": "checkpoints/mansac_v1_independent_250k_best.pt",
+      "algorithm": "mansac",
+      "variation": "v1",
+      "training_steps": 194560,
+      "training_seed": 11,
+      "best_validation_score": 0.04285714285714286,
+      "variant": null,
+      "source_run": "runs/main/mansac/seed_11",
+      "size_bytes": 3184365,
+      "sha256": "4751776d148e386a0c47858ed4fdf56600de870fc259aa7bd55d595b3e2d1979",
+      "built_from": {
+        "original_path": "runs/comparison_mansac_s11_t250000/best.pt",
+        "original_sha256": "4ba559c76c7bed16236f28819a3c61e61d742bd8491a2f931b530d05cd7ac33a"
+      }
+    },
+    {
+      "file": "checkpoints/mansac_v2_independent_250k_final.pt",
+      "algorithm": "mansac",
+      "variation": "v2",
+      "training_steps": 250000,
+      "training_seed": 11,
+      "best_validation_score": 0.04285714285714286,
+      "variant": null,
+      "source_run": "runs/main/mansac/seed_11",
+      "size_bytes": 3184480,
+      "sha256": "22e5faaade1fc5273e5b127f50908405b9ee04fa411cf749bb6a076472f800d4",
+      "built_from": {
+        "original_path": "runs/comparison_mansac_s11_t250000/latest.pt",
+        "original_sha256": "c346b9d82c7c27804f04069aa039288d1c9fbc3e1557c073854b79031b730f09"
+      }
+    },
+    {
+      "file": "checkpoints/mansac_v3_dagger_warmstart_12k_best.pt",
+      "algorithm": "mansac",
+      "variation": "v3",
+      "training_steps": 12288,
+      "training_seed": 11,
+      "best_validation_score": 0.0,
+      "variant": null,
+      "source_run": "runs/optiona/mansac_dagger_12k_seed_11",
+      "size_bytes": 3184633,
+      "sha256": "a28ebf168e06836472add1418c70ddc3d3b5daebc98f418ed3215aa7820d820b",
+      "built_from": {
+        "original_path": "runs 2/comparison_mansac_s11_t12288/best.pt",
+        "original_sha256": "70fff2a7b253b677d46710cb4aacc08bab6805be91fad774808af52d589f7d54"
+      }
+    }
+  ],
+  "archived_checkpoints": [
+    {
+      "file": "archive/checkpoints/hierarchical_discrete_mappo_coordination_8192_seed51.pt",
+      "size_bytes": 959325,
+      "sha256": "3fedc4b77f00022b4a28059ac05b66fa127308aeeb929a3dda73f7f5c13313bf",
+      "note": "Superseded artefact; not loaded by the application. See archive/README.md"
+    },
+    {
+      "file": "archive/checkpoints/hierarchical_discrete_mappo_pilot_8192_seed41.pt",
+      "size_bytes": 959325,
+      "sha256": "d5b3d9f31dbe02b6b6ff20553958b5ecb60b3d370ebf965247080e0373d5fb19",
+      "note": "Superseded artefact; not loaded by the application. See archive/README.md"
+    },
+    {
+      "file": "archive/checkpoints/hybrid_v8_mappo_250k_final.pt",
+      "size_bytes": 973881,
+      "sha256": "ef1d81330261a4551918c94b35d9220aab73d392b7ee67e1129bc08aa8fe8217",
+      "note": "Superseded artefact; not loaded by the application. See archive/README.md"
+    },
+    {
+      "file": "archive/checkpoints/optiona_dagger_bootstrap_mappo_actor.pt",
+      "size_bytes": 116399,
+      "sha256": "feee15e62b7758a95f66a46a95dea36ef391e8d630c60a1e2d52732732098d8b",
+      "note": "Superseded artefact; not loaded by the application. See archive/README.md"
+    },
+    {
+      "file": "archive/checkpoints/optiona_dagger_pilot_71_best_actor.pt",
+      "size_bytes": 116138,
+      "sha256": "f5678161887db44d4d6de950d072ca630662f41a57da6d482afcfa33da768fc1",
+      "note": "Superseded artefact; not loaded by the application. See archive/README.md"
+    },
+    {
+      "file": "archive/checkpoints/optiona_dagger_round3_best_actor.pt",
+      "size_bytes": 116138,
+      "sha256": "f5678161887db44d4d6de950d072ca630662f41a57da6d482afcfa33da768fc1",
+      "note": "Superseded artefact; not loaded by the application. See archive/README.md"
+    },
+    {
+      "file": "archive/checkpoints/optiona_dagger_round3_bootstrap_actor.pt",
+      "size_bytes": 116399,
+      "sha256": "feee15e62b7758a95f66a46a95dea36ef391e8d630c60a1e2d52732732098d8b",
+      "note": "Superseded artefact; not loaded by the application. See archive/README.md"
+    },
+    {
+      "file": "archive/checkpoints/optiona_mappo_v4_12k_seed81_final_12288.pt",
+      "size_bytes": 971001,
+      "sha256": "b86255ec60aa36a28987be68ae53eb4edbc7355eceee30f65d606d514c4fa8ea",
+      "note": "Superseded artefact; not loaded by the application. See archive/README.md"
+    },
+    {
+      "file": "archive/checkpoints/optiona_mappo_v4_12k_seed81_snapshot_6144.pt",
+      "size_bytes": 971001,
+      "sha256": "266b67baac965a0f6be9ac5c1724af10525d67de00ea68dd6e064dabf921141a",
+      "note": "Superseded artefact; not loaded by the application. See archive/README.md"
+    },
+    {
+      "file": "archive/checkpoints/optiona_original_bc_actor.pt",
+      "size_bytes": 116270,
+      "sha256": "d8f45845437a3fe5b3ed8fa860ad0b36d7ac7033023ed5a4aff8a1158aa5806e",
+      "note": "Superseded artefact; not loaded by the application. See archive/README.md"
+    },
+    {
+      "file": "archive/checkpoints/v8_pursuit_teacher_actor_seed11.pt",
+      "size_bytes": 116270,
+      "sha256": "d8f45845437a3fe5b3ed8fa860ad0b36d7ac7033023ed5a4aff8a1158aa5806e",
+      "note": "Superseded artefact; not loaded by the application. See archive/README.md"
+    }
+  ],
+  "training_runs": [
+    {
+      "directory": "runs/main/ippo/seed_11",
+      "config": "runs/main/ippo/seed_11/config.json",
+      "note": "Metadata only; the weights are packaged in checkpoints/"
+    },
+    {
+      "directory": "runs/main/mansac/seed_11",
+      "config": "runs/main/mansac/seed_11/config.json",
+      "note": "Metadata only; the weights are packaged in checkpoints/"
+    },
+    {
+      "directory": "runs/main/mappo/seed_11",
+      "config": "runs/main/mappo/seed_11/config.json",
+      "note": "Metadata only; the weights are packaged in checkpoints/"
+    },
+    {
+      "directory": "runs/optiona/ippo_dagger_12k_seed_11",
+      "config": "runs/optiona/ippo_dagger_12k_seed_11/config.json",
+      "note": "Metadata only; the weights are packaged in checkpoints/"
+    },
+    {
+      "directory": "runs/optiona/mansac_dagger_12k_seed_11",
+      "config": "runs/optiona/mansac_dagger_12k_seed_11/config.json",
+      "note": "Metadata only; the weights are packaged in checkpoints/"
+    },
+    {
+      "directory": "runs/optiona/mappo_shared_team_v4_12k_seed_81",
+      "config": "runs/optiona/mappo_shared_team_v4_12k_seed_81/config.json",
+      "note": "Metadata only; the weights are packaged in checkpoints/"
+    }
+  ],
+  "source_files": {
+    "analyze.py": "31e06421907e8070d93aa771c02b1036f494c1a9b2727329304035bcf073e3b2",
+    "app.py": "33ddc654549d40b61381fe75f286b22ecf7708f98426f577eee970075f3f0a06",
+    "evaluate.py": "d03c8201ae3a92f78a0bf31f21718cebf3a2cfe2882e21932809dcde5881c4ca",
+    "run_environment.py": "66c503cd1f5dfc07d2b7d349ab582f028eb6a9dc184633b5c86cb2c33aa7a645",
+    "scripts/benchmark.py": "28fde6c552bd9d138701218af4ab792bcea5fbab8f37847ce7ca63ae7381b60f",
+    "scripts/preflight.py": "8cda6b49d89f4ca4d64d7a6d483e331b8359ecd2fd4d1dc52b6587df764e8d5f",
+    "scripts/run_experiments.py": "ea157c0d88a5c581f906712cc87fdc4f2afd9e104a06e267a95c126eca5bcc48",
+    "scripts/verify_shared_team_v4.py": "367cc80bb21d7b87e28a700b1354818d824ca06f6696f638e585d8d03e545092",
+    "swarm/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "swarm/algorithms.py": "e6308c440369ad4d9fd961943189f37ee1b6a446faea17a547b4a2122a688261",
+    "swarm/checkpoints.py": "f618f7a8f97672038b6b9202843b86a30df559c82fe189b16961773607057815",
+    "swarm/compat.py": "322b8686944c022a5a57cdb66094007cfeed58cd54eb1fdcc5630a49b42cb19c",
+    "swarm/config.py": "d935a7ddd6cb3c89966b16e751871340206970f79e2b1ba005cf745b21f8c1ac",
+    "swarm/curriculum.py": "e9d8e6068fc78998f75f937e774f4add36fab9a45f765b85ff7ec27aeb8df0e2",
+    "swarm/env.py": "8cbafa423a1ff0462dca2615237b82f323ed19a7c3176195c36aad3d22db6596",
+    "swarm/evaluation.py": "a957e451dc718bf3f01a7815e73886910d62b98173f2b5714f829d285a8295f6",
+    "swarm/map_config.py": "476607ae6160c5105939ba15afeeb4480e1a38d000018aaa323565808d95c489",
+    "swarm/models.py": "552e5ceac05a2147ed175c1830c848f37fa6c87dd9869963c4c00e6e8905ad97",
+    "swarm/prediction.py": "69b8da0e068f36ddf2242ef0043a941c247fa4707f58c0cf5523059cc72f67eb",
+    "swarm/safety.py": "312d2e177c62f601483ccc8af8a07f465968fcd537f0eb8dbce7436e48f7175c",
+    "swarm/shared_mappo.py": "5f8768a6d6d97529f19e40946e7784d9166d31c9efb07ab9e88cd20c8e87c229",
+    "swarm/vector.py": "4bdf531f4308c36363e2a6c8f9f82d106874b7e93eabbc75652be8edf56dc852",
+    "swarm/visualization.py": "6fa98fd80101a7fefc7f73233c31be0f37ba8d705dbd52983c3c4b4ab7bbcfe1",
+    "tests/conftest.py": "b75097340e307f4c4619746048ccfddfee0694011ec49f36c36622c7dbc75590",
+    "tests/test_algorithms.py": "50176e6419adc2f9782eaaaedb7a66f274f2d806e6301371ab047b8ff41e854e",
+    "tests/test_checkpoints.py": "ac353de796b4b6c55065e34bb9ead9e9b6206439d886b6caf806db17391e0dad",
+    "tests/test_curriculum.py": "c953dfb3a47ce4311e514d3242c2beec2dc77d974abd2023b7e7b59dff82f2fe",
+    "tests/test_environment.py": "a7e99cdeaa80099d3e0e0c238ccb8183ddd038d63e307b92818b3342cf8a29cb",
+    "tests/test_gui.py": "cd8213d8c1f6eca3f88f34e64e72a79c6c91ab857a73247f5ec750285ffa9462",
+    "tests/test_obstacle_features.py": "7331a6e7b24640942db19631642975335c8131e5fe8253b6ee38cc0672548381",
+    "tests/test_prediction_v4.py": "af16aca8a390325d15b088a083fe51b9724d2f82e625e5bd59fa2c3735649d9e",
+    "tests/test_reward_v3.py": "a98d737194de00b4d1474fdbc38c423245c09a86eb2fa7e2aa76e793be41680c",
+    "tests/test_safety_filter.py": "e1ac48b3f4387c353fa5cd373b0fd4fa6d6c6a28e244214b896aa9d87088cfb7",
+    "tests/test_shared_mappo.py": "cc467878c1553e91c65f8111086c180e0a52c857b68e08c34b791ce50c273786",
+    "tests/test_v8_credit_curriculum.py": "799561cdac1ba295ddc02f1ba16cf599f498da9c49a15b7aa202409724d4cdb8",
+    "train.py": "f3cf8fa6e2a5d9cb0b1eb8bc3aa1f85e47c136b019ee7f293ced4f9b153047d2"
+  },
+  "metadata_files": [
+    {
+      "file": "README.md",
+      "sha256": "aa4474ae38e12e095d7efd123689ae3c7d85e2692f7bd4d6fdbdb6fd30f2ce67"
+    },
+    {
+      "file": "archive/README.md",
+      "sha256": "1033dae3bf08a3e51b0266531c337ecf0fc8fd48a8faec205adc24f211fad1c8"
+    },
+    {
+      "file": "checkpoints/INDEX.json",
+      "sha256": "4ae6a1594c1ca81760cccaea72fed68344c98cad90f9d5d4681b9bca32699517"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+# Option A shared-team MAPPO (variant shared_team_v4): one shared actor and one
+# central team critic trained on the team return only. This is the recipe of
+# the packaged mappo_v3 checkpoint. The archived checkpoint was warm-started
+# from a DAgger teacher that is not part of this bundle, so imitation_coef is 0
+# here and a fresh run will not match it exactly.
+env:
+  safety_filter: true
+  max_steps: 700
+  weather: random
+  reward_version: v4
+  shaping_scale: 0.03
+train:
+  total_steps: 12288
+  num_envs: 4
+  parallel_envs: false
+  rollout_steps: 128
+  ppo_epochs: 3
+  minibatch_size: 256
+  hidden: 128
+  lr: 0.0001
+  gamma: 0.997
+  gae_lambda: 0.99
+  clip: 0.2
+  target_kl: 0.02
+  entropy_coef: 0.001
+  value_coef: 0.5
+  max_grad_norm: 0.5
+  warmup_steps: 2000
+  batch_size: 256
+  replay_capacity: 100000
+  sac_collect_steps: 8
+  sac_updates_per_collect: 4
+  alpha: 0.2
+  tau: 0.005
+  eval_interval: 3072
+  validation_episodes: 12
+  save_interval: 3072
+  torch_threads: 1
+  shared_policy: true
+  shared_variant: shared_team_v4
+  curriculum: []
+  imitation_coef: 0.0
+  actor_lr: 0.00005
