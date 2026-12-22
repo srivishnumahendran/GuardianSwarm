@@ -9,7 +9,8 @@ As of 2026-12-22.
 | UI/UX | **Complete.** Reviewed in a browser on desktop and phone in both themes; axe finds no WCAG 2.2 AA violations; no console errors |
 | Testing | **Passing.** See below |
 | Docker readiness | **Ready.** Release image verified by 15 checks; local proxy rehearsal passed |
-| GitHub and CI | **Prepared, not published.** Local Git history is ready; CI workflow written and its jobs run locally. The repository does not exist yet and needs the owner (see below) |
+| GitHub | **Published privately.** https://github.com/srivishnumahendran/GuardianSwarm (private): `main` is the research baseline, `guardianswarm/dev` the studio; pull request #1 merges them and is left for the owner to merge |
+| CI | GitHub Actions jobs `api`, `web`, `image` and `research` run on every push and pull request; results are on pull request #1. CI leaves out the tests that need the unpublished weights |
 | Resource registration | **Contribution written, consolidation pending.** `../resource-register.d/GuardianSwarm.csv` follows the shared register's columns; the shared register itself was not edited |
 | Production deployment | **DEFERRED BY USER REQUEST.** Nothing was deployed and no server was changed |
 
@@ -17,11 +18,11 @@ As of 2026-12-22.
 
 | | |
 |---|---|
-| Release image | `guardianswarm:90ce7a1f3c6b` |
-| Image ID | `sha256:74333d909a8a81ed7cac556c4ee3f7ea4b5ecd8679e91212a5ed517aa39eb24f` |
-| Built from | commit `90ce7a1`. Later commits change only documentation and offline research code; `git diff 90ce7a1 -- $(IMAGE_INPUTS)` is empty, so the image contents are the same |
-| Archive | `outputs/release/guardianswarm-90ce7a1f3c6b.tar.gz` with a SHA-256 file (local, not in Git) |
-| Size, start-up, memory | 218 MB; ready in 2.8–3.5 s; 38 MiB idle, 53 MiB peak at 64 clients |
+| Release image | `guardianswarm:d6cb92bc2e16` |
+| Image ID | `sha256:a6960fc926fcee494faec2aadc098f9c71f265e8f66762374e1b5929075a9f67` |
+| Built from | commit `d6cb92b`. Later commits change only documentation; `git diff d6cb92b -- $(IMAGE_INPUTS)` is empty, so the image contents are the same. Replaces `90ce7a1f3c6b` after the analytics checkbox fix found by CI |
+| Archive | `outputs/release/guardianswarm-d6cb92bc2e16.tar.gz` with a SHA-256 file (local, not in Git) |
+| Size, start-up, memory | 218 MB; ready in 2.8–3.3 s; 38 MiB idle, 51.5 MiB peak at 64 clients |
 
 ## Tests (2026-12-22, real data)
 
@@ -39,8 +40,7 @@ As of 2026-12-22.
 
 ## What needs the owner
 
-1. **Create the GitHub repository.** Private, `srivishnumahendran/GuardianSwarm`, then push the `main` and
-   `guardianswarm/dev` branches. `gh` is not installed here and no credentials are configured.
+1. **Review and merge pull request #1** when ready.
 2. **Publication permission.** The research is joint work; see [docs/PUBLICATION.md](docs/PUBLICATION.md) before
    making the repository public or deploying.
 3. **Hosting decision**, when the portfolio's shared hosting is reassessed. Then follow

@@ -99,7 +99,8 @@ evaluated with an earlier `env.py` that is not in the package.
 
 ## 5. Tests
 
-All run on 2026-12-22 against the real data, on commit `90ce7a1` (server tests after the dependency upgrade).
+All run on 2026-12-22 against the real data, on commit `90ce7a1` (server tests after the dependency upgrade); the web unit tests, end-to-end tests, container
+checks and proxy rehearsal were repeated on the release `d6cb92b`.
 
 | Suite | Command | Result |
 |---|---|---|
@@ -107,7 +108,7 @@ All run on 2026-12-22 against the real data, on commit `90ce7a1` (server tests a
 | Server, data, lab and checkpoint-scan tests | `pytest tests_studio` | 99 passed (includes the hash checks, because the weights are present locally) |
 | Web unit tests | `npm test` (Vitest) | 37 passed |
 | Type check | `tsc -b` | No errors |
-| End-to-end, desktop and phone, both themes | Playwright against the release container `guardianswarm:90ce7a1f3c6b` | 55 passed |
+| End-to-end, desktop and phone, both themes | Playwright against the release container `guardianswarm:d6cb92bc2e16` | 55 passed |
 | Same, against the local preview server | Playwright | 55 passed |
 | Dependency audit | `npm audit --omit=dev`; `pip-audit --require-hashes -r requirements-server.lock.txt` | 0 vulnerabilities after the upgrade below |
 
@@ -127,8 +128,8 @@ tests only), and browsers other than Chromium.
 
 ## 6. Container and deployment rehearsal
 
-Release image `guardianswarm:90ce7a1f3c6b` (`sha256:74333d909a8a…`), 218 MB, built from a committed tree by
-`scripts/verify_docker.sh`. 15 checks passed: size, ready in 3.4 s under the production limits, non-root user,
+Release image `guardianswarm:d6cb92bc2e16` (`sha256:a6960fc926fc…`), 218 MB, built from a committed tree by
+`scripts/verify_docker.sh`. 15 checks passed: size, ready within the start-up time under the production limits, non-root user,
 read-only application files, no weights, secrets, PyTorch or simulator in the image, revision reported by the
 health endpoint, every asset loaded from `/guardianswarm/`, nothing served outside it, 404 for unknown and
 traversal paths, 405 for writes, security headers present and server header absent, recovery after a restart,
@@ -141,15 +142,15 @@ rendered with the GuardianSwarm route, was run locally with stand-ins for the ot
 - `/tracelens/` and `/careeros/` still answer;
 - `/guardianswarm` redirects to `/guardianswarm/`, the pages and API answer, and unknown paths are 404;
 - the app's CSP reaches the browser and the server header is hidden;
-- 400 rapid requests, each with a different forged `X-Forwarded-For`, were still limited (83 served, 317 × 429),
+- 400 rapid requests, each with a different forged `X-Forwarded-For`, were still limited (84 served, 316 × 429),
   so the client cannot choose its own rate-limit key;
 - a second client and the neighbouring app stayed unaffected.
 
 Output: [docs/benchmarks/proxy-rehearsal.txt](docs/benchmarks/proxy-rehearsal.txt). Nothing was changed on the
 server. **Deployment is deferred by the owner.**
 
-**Resources:** see [docs/RESOURCE_REQUIREMENTS.md](docs/RESOURCE_REQUIREMENTS.md). Briefly: 38 MiB idle, 53 MiB
-peak at 64 clients, CPU-bound at its 0.5 CPU limit (207–228 requests a second), with load shed by HTTP 503
+**Resources:** see [docs/RESOURCE_REQUIREMENTS.md](docs/RESOURCE_REQUIREMENTS.md). Briefly: 38 MiB idle, 52 MiB
+peak at 64 clients, CPU-bound at its 0.5 CPU limit (196–228 requests a second), with load shed by HTTP 503
 rather than a crash.
 
 **Security limits that remain:**

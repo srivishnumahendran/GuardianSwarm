@@ -1,10 +1,10 @@
-image sha256:74333d909a8a81ed7cac556c4ee3f7ea4b5ecd8679e91212a5ed517aa39eb24f  218 MB
+image sha256:a6960fc926fcee494faec2aadc098f9c71f265e8f66762374e1b5929075a9f67  218 MB
 PASS: image is 218 MB
-PASS: ready after 3.4 s with 160 MB, half a CPU, read-only root and no capabilities
+PASS: ready after 3.0 s with 160 MB, half a CPU, read-only root and no capabilities
 PASS: runs as uid 10001
 PASS: application files are read-only
 PASS: no weights, secrets, PyTorch or simulator in the image
-PASS: health reports revision 90ce7a1f3c6b
+PASS: health reports revision d6cb92bc2e16
 PASS: every linked asset loads from /guardianswarm/
 PASS: all pages and collections load directly
 PASS: nothing is served outside /guardianswarm/
@@ -15,4 +15,4 @@ PASS: comes back after a restart
 PASS: Docker health check passes
 PASS: no errors in the log
 15 checks passed
-Release guardianswarm:90ce7a1f3c6b saved to outputs/release
+Release guardianswarm:d6cb92bc2e16 saved to outputs/release

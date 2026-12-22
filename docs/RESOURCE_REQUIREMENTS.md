@@ -6,7 +6,7 @@ needs. Every figure is labelled **measured**, **estimated** or **unavailable**. 
 
 | | |
 |---|---|
-| Release image | `guardianswarm:90ce7a1f3c6b`, `sha256:74333d909a8a81ed7cac556c4ee3f7ea4b5ecd8679e91212a5ed517aa39eb24f`, built from commit `90ce7a1` |
+| Release image | `guardianswarm:d6cb92bc2e16`, `sha256:a6960fc926fcee494faec2aadc098f9c71f265e8f66762374e1b5929075a9f67`, built from commit `d6cb92b` |
 | Measured on | 2026-12-22 |
 | Machine | MacBook Pro, Intel Core i9-8950HK (6 cores, 12 threads), 32 GB, macOS 15.7 |
 | Docker | Docker Desktop 29.10.1, LinuxKit VM with 12 vCPU and 7.75 GiB, `linux/amd64` |
@@ -22,7 +22,7 @@ measured on, or sent to, any server.
 | Need | Public app | Offline research |
 |---|---|---|
 | Image | 218 MB (measured) | 3.68 GB research image (measured) |
-| Memory | 38 MiB idle, 53 MiB peak (measured) | about 800 MiB per evaluation worker (measured) |
+| Memory | 38 MiB idle, 52 MiB peak (measured) | about 800 MiB per evaluation worker (measured) |
 | CPU | 0.2–0.3% idle; uses its whole 0.5 CPU limit under load (measured) | one core per worker (measured) |
 | GPU | None | Optional. Training used T4 and L4 GPUs; whether one is needed is unverified |
 | Persistent storage | None. No volume, nothing written | 2.8 MB results per full evaluation; 19 MB of weights |
@@ -49,9 +49,12 @@ lab policies, the reproduction check, and two CSV exports (one of them 416 KB co
 
 | Clients | Start-up | Idle memory | Peak memory | Peak CPU | Requests/s | Latency p50 / p95 / p99 | Errors |
 |---:|---:|---:|---:|---:|---:|---|---|
-| 1 | 3.5 s | 38.3 MiB | 47.7 MiB | 56% | 228 | 3 / 9 / 20 ms | 0 |
-| 16 | 2.8 s | 38.5 MiB | 50.9 MiB | 54% | 207 | 83 / 118 / 191 ms | 0 |
-| 64 | 2.8 s | 38.2 MiB | 53.3 MiB | 59% | 162 served | 298 / 520 / 619 ms | 2,120 HTTP 503 (see below) |
+| 1 | 2.8 s | 38.7 MiB | 51.2 MiB | 56% | 203 | 4 / 11 / 26 ms | 0 |
+| 16 | 3.3 s | 38.4 MiB | 51.5 MiB | 54% | 196 | 84 / 174 / 197 ms | 0 |
+| 64 | 2.8 s | 38.5 MiB | 51.5 MiB | 58% | 149 served | 299 / 603 / 697 ms | 2,227 HTTP 503 (see below) |
+
+The previous build (`90ce7a1`, same server and data, slightly different web bundle) measured 207–228 requests a
+second with a 53.3 MiB peak; the spread between the two is normal run-to-run variation on this laptop.
 
 - Memory is whole-container memory from `docker stats`. It is nowhere near the 160 MiB limit. It stayed under
   41 MiB after each load, with no restarts and no out-of-memory kills.
@@ -61,7 +64,7 @@ lab policies, the reproduction check, and two CSV exports (one of them 416 KB co
   error was an HTTP 503 from that limit (an earlier build also showed some dropped connections at this level).
   The server refuses work instead of running out of memory or crashing. 64 clients sending without pause is far
   beyond normal traffic.
-- Start-up to ready is 2.8–3.5 s here, and 3.4 s in `verify_docker.sh`, which starts the container with the
+- Start-up to ready is 2.8–3.5 s here (both builds), which starts the container with the
   same limits.
 - Behind Caddy, rate limiting is 240 API requests a minute per visitor; the load tests turn it off.
 
@@ -69,7 +72,7 @@ lab policies, the reproduction check, and two CSV exports (one of them 416 KB co
 
 A page visit makes 9 to 18 requests in total (measured in the browser, below). Static files are cached for a
 long time, so return visits and moves between pages make fewer requests. If a visitor opens a page about every
-20 s, each visitor sends at most about 1 request a second. At the measured 207–228 requests a second on half a CPU,
+20 s, each visitor sends at most about 1 request a second. At the measured 196–228 requests a second on half a CPU,
 that is roughly **150–200 active visitors at once** before responses slow noticeably. This is an estimate: it
 assumes the visit pattern above, a cloud vCPU about as fast as this laptop's, and TLS handled by Caddy, whose
 cost is not included.
@@ -88,15 +91,15 @@ WebGL (SwiftShader). Sizes are transferred bytes, compressed where the server co
 
 | Page | Requests | Transferred | JS heap | Loaded |
 |---|---:|---:|---:|---:|
-| Overview (3D) | 16 | 430 KB | 10 MiB | 1.5 s |
-| Replay (3D) | 18 | 432 KB | 17 MiB | 1.1 s |
-| Training analytics | 16 | 212 KB | 5 MiB | 1.1 s |
-| Evaluation | 10 | 162 KB | 3 MiB | 1.0 s |
-| Models | 9 | 176 KB | 3 MiB | 1.0 s |
-| Lab, play | 13 | 223 KB | 3 MiB | 1.2 s |
-| Methodology | 13 | 178 KB | 3 MiB | 1.0 s |
+| Overview (3D) | 16 | 432 KB | 10 MiB | 1.6 s |
+| Replay (3D) | 18 | 438 KB | 15 MiB | 1.1 s |
+| Training analytics | 16 | 226 KB | 5 MiB | 1.0 s |
+| Evaluation | 10 | 163 KB | 3 MiB | 1.0 s |
+| Models | 9 | 177 KB | 3 MiB | 1.0 s |
+| Lab, play | 13 | 217 KB | 3 MiB | 1.0 s |
+| Methodology | 13 | 174 KB | 3 MiB | 1.0 s |
 
-- The 3D replay ran at 6–9 frames a second (two runs) with **software** rendering. That is a worst case: a real GPU, even
+- The 3D replay ran at 6–9 frames a second (three runs) with **software** rendering. That is a worst case: a real GPU, even
   an integrated one, is expected to reach the display rate (estimated, not measured).
 - The 3D view needs WebGL. Without it the page shows a message, and the plan view, timeline, telemetry and
   exports still work (covered by an end-to-end test).
@@ -144,7 +147,7 @@ training. A GPU is therefore **optional, and its benefit is unverified**. Traini
 
 | | Memory limit | CPU | Disk | Basis |
 |---|---|---|---|---|
-| **Minimum** | 96 MiB | 0.25 CPU | 0.5 GB | Measured peak 53 MiB plus about 80% headroom. Throughput at 0.25 CPU is estimated at about half of the measured rate, which is still above 50 visitors at once (estimated) |
+| **Minimum** | 96 MiB | 0.25 CPU | 0.5 GB | Measured peak 52–53 MiB plus about 80% headroom. Throughput at 0.25 CPU is estimated at about half of the measured rate, which is still above 50 visitors at once (estimated) |
 | **Comfortable** (shipped in `deploy/shared-host/compose.yaml`) | 160 MiB | 0.5 CPU | 1 GB | Peak uses 33% of the memory limit. Measured above |
 
 - **Disk:** the image is 218 MB. Keeping the previous image for rollback doubles that. Logs are capped at

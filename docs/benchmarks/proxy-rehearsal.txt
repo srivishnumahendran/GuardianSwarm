@@ -13,7 +13,7 @@ content-security-policy: default-src 'self'; script-src 'self'; style-src 'self'
 via: 1.1 Caddy
 x-frame-options: DENY
 400 requests, each with a different forged X-Forwarded-For (all 200 would mean the header is trusted):
-  83 200
- 317 429
+  84 200
+ 316 429
 another client is unaffected: HTTP/1.1 200 OK
 neighbour during the limit: 200
