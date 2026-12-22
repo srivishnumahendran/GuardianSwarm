@@ -1,3 +1,5 @@
+<img src="web/public/favicon.svg" alt="GuardianSwarm logo" width="72">
+
 # GuardianSwarm
 
 **Multi-Agent Reinforcement Learning Research Studio**
@@ -32,6 +34,16 @@ held-out results, inspect every checkpoint, and train small cooperative agents i
 
 Every figure carries a label: **Recorded** (from the original logs), **Simulated** (generated for the studio from
 the original weights or the lab), or **Illustrative** (computed from a formula to explain an idea).
+
+**What is recorded, what runs live, what runs offline:**
+
+- **Replays, training curves and evaluation results are recorded.** The drone episodes were simulated offline in
+  the research environment and saved; the app plays them back. No drone policy runs in the app, and no flight
+  simulation runs on the server or in the browser.
+- **The learning lab runs live in your browser.** It is a separate, small grid task: its scripted rules, small
+  networks and Q-learning run on your device. It is not the drone simulation.
+- **Offline research evaluation** (re-running the saved policies, the reproduction check) needs the research
+  image, the weights and about an hour of CPU time. It is not part of the app; see [Run it](#run-it-locally).
 
 <table><tr>
 <td><img src="docs/screenshots/replay-dark.png" alt="Replay studio in the dark theme"></td>
@@ -121,7 +133,7 @@ The Streamlit app (`app.py`) is kept for local research use and is not deployed.
 | API | Python 3.12, FastAPI, Pydantic, Uvicorn |
 | Research | PyTorch, PyFlyt, PyBullet, PettingZoo, NumPy |
 | Tests | pytest, Vitest, Testing Library, Playwright, axe-core |
-| Delivery | Docker (multi-stage, non-root, read-only), Docker Compose, Caddy, GitHub Actions, AWS Lightsail |
+| Delivery | Docker (multi-stage, non-root, read-only), Docker Compose, Caddy, GitHub Actions (hosting not yet chosen) |
 
 ## Methodology
 
