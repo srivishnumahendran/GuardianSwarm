@@ -7,7 +7,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from .pickle_scan import check
+from .safe_load import load_checkpoint
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -37,8 +37,7 @@ def main():
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
         if known.get(rel) != digest:
             raise SystemExit(f"Refusing to load {rel}: hash not in PACKAGE_MANIFEST.json")
-        check(path)  # no code-executing imports in the pickle
-        saved = torch.load(path, map_location="cpu", weights_only=False)
+        saved = load_checkpoint(path)  # scan, then PyTorch's restricted unpickler
         agent = saved.get("agent", saved)
         shapes = dict(tensors(agent))
         rows.append(dict(

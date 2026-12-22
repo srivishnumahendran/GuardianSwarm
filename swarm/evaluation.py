@@ -11,9 +11,16 @@ from .compat import compatibility_report
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 
+# Beyond tensors, checkpoints hold only plain NumPy arrays; allow those and nothing else.
+_NUMPY_SAFE=[np.ndarray,np.dtype,np.core.multiarray._reconstruct,np.core.multiarray.scalar]+[type(np.dtype(t)) for t in
+    ("bool","int8","int16","int32","int64","uint8","uint16","uint32","uint64","float16","float32","float64")]
+
+
 def load_policy(path,device="cpu"):
-    # Only load checkpoints produced by this project / otherwise trusted sources.
-    checkpoint=torch.load(path,map_location=device,weights_only=False)
+    # Only load checkpoints produced by this project / otherwise trusted sources. weights_only=True uses PyTorch's
+    # restricted unpickler, which refuses code; it narrows the risk but is no reason to open untrusted files.
+    with torch.serialization.safe_globals(_NUMPY_SAFE):
+        checkpoint=torch.load(path,map_location=device,weights_only=True)
     if checkpoint.get("schema_version")!=2:raise ValueError("Unsupported checkpoint schema")
     agent_state=checkpoint.get("agent") or {}
     variant=agent_state.get("variant") if isinstance(agent_state,dict) else None

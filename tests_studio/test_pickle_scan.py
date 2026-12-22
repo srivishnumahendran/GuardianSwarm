@@ -3,6 +3,7 @@ import io
 import os
 import pickle
 import zipfile
+from collections import OrderedDict
 from pathlib import Path
 
 import pytest
@@ -46,3 +47,18 @@ def test_a_file_without_a_pickle_is_refused(tmp_path):
 @pytest.mark.parametrize("path", sorted(ROOT.glob("checkpoints/*.pt")) + sorted(ROOT.glob("archive/checkpoints/*.pt")), ids=lambda p: p.name)
 def test_packaged_checkpoints_are_plain_weights(path):
     assert unsafe(path) == set()
+
+
+def test_memoised_names_are_followed(tmp_path):
+    """Protocol 4+ fetches repeated module names from the memo; the scan must resolve them, not guess."""
+    np = pytest.importorskip("numpy")
+    payload = pickle.dumps({"a": np.arange(3, dtype=np.uint32), "b": np.zeros(2), "c": np.float64(1)}, protocol=4)
+    assert imports(payload) <= {("numpy.core.multiarray", "_reconstruct"), ("numpy._core.multiarray", "_reconstruct"),
+                                ("numpy", "ndarray"), ("numpy", "dtype"), ("numpy.core.multiarray", "scalar"),
+                                ("numpy._core.multiarray", "scalar")}
+    assert not unsafe(archive(tmp_path, payload))
+
+
+def test_hidden_import_after_memo_reuse_is_caught(tmp_path):
+    payload = pickle.dumps([OrderedDict(), OrderedDict(), Evil()], protocol=4)
+    assert unsafe(archive(tmp_path, payload)) & {("posix", "system"), ("os", "system")}

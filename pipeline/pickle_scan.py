@@ -1,7 +1,7 @@
 """Refuse a PyTorch checkpoint whose pickle imports anything beyond tensors, plain containers and NumPy arrays.
 
-The original loaders call torch.load(weights_only=False). This scan runs first, without unpickling, so a file
-that could execute code is rejected before it is opened.
+Checkpoints are loaded with PyTorch's restricted unpickler (pipeline.safe_load); this scan runs before that,
+without unpickling, as a second and independent check.
 
     python -m pipeline.pickle_scan checkpoints/*.pt archive/checkpoints/*.pt
 """
@@ -22,21 +22,50 @@ ALLOWED = {
 }
 
 
+STRINGS = {"SHORT_BINUNICODE", "BINUNICODE", "UNICODE", "BINUNICODE8", "STRING", "BINSTRING", "SHORT_BINSTRING"}
+MARK = object()
+
+
 def imports(data):
-    """Every (module, name) the pickle would import. STACK_GLOBAL takes the two most recent strings."""
-    found, strings = set(), []
+    """Every (module, name) the pickle would import.
+
+    Follows the unpickler's stack and memo symbolically, so STACK_GLOBAL gets the strings it would really receive,
+    including strings fetched back from the memo. Anything it cannot resolve is reported as ("?", "?"), which is
+    refused.
+    """
+    found, stack, memo = set(), [], {}
+
+    def pop():
+        return stack.pop() if stack else None
+
     for op, arg, _ in pickletools.genops(data):
-        if op.name in ("SHORT_BINUNICODE", "BINUNICODE", "UNICODE", "BINUNICODE8"):
-            strings.append(arg)
-        elif op.name == "GLOBAL":
-            found.add(tuple(arg.split(" ", 1)))
-        elif op.name == "STACK_GLOBAL":
-            if len(strings) < 2:
-                found.add(("?", "?"))
+        name = op.name
+        if name in STRINGS:
+            stack.append(arg)
+        elif name == "MEMOIZE":
+            memo[len(memo)] = stack[-1] if stack else None
+        elif name in ("PUT", "BINPUT", "LONG_BINPUT"):
+            memo[arg] = stack[-1] if stack else None
+        elif name in ("GET", "BINGET", "LONG_BINGET"):
+            stack.append(memo.get(arg))
+        elif name == "STACK_GLOBAL":
+            qualname, module = pop(), pop()
+            found.add((module, qualname) if isinstance(module, str) and isinstance(qualname, str) else ("?", "?"))
+            stack.append(None)
+        else:
+            if name in ("GLOBAL", "INST"):  # protocol 0-1 imports, "module name" in the argument
+                found.add(tuple(arg.split(" ", 1)))
+            before = op.stack_before
+            if pickletools.markobject in before:
+                while stack and stack[-1] is not MARK:
+                    stack.pop()
+                pop()  # the mark itself
+                for _ in range(before.index(pickletools.markobject)):
+                    pop()
             else:
-                found.add((strings[-2], strings[-1]))
-        elif op.name == "INST":  # protocol 0: imports like GLOBAL
-            found.add(tuple(arg.split(" ", 1)))
+                for _ in before:
+                    pop()
+            stack.extend(MARK if x is pickletools.markobject else None for x in op.stack_after)
     return found
 
 

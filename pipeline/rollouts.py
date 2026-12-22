@@ -42,14 +42,14 @@ def load(policy_id):
         # here they share the learned policies' environment so outcomes are comparable.
         return policy_id, load_config(ROOT / "configs/main.yaml")["env"], None
     from swarm.checkpoints import CHECKPOINT_DIR
-    from swarm.evaluation import load_policy, sha256_file
+    from swarm.evaluation import sha256_file
+
+    from .safe_load import load_policy  # restricted unpickler, scans first
     path = CHECKPOINT_DIR / f"{policy_id}.pt"
     index = {e["file"]: e for e in json.loads((CHECKPOINT_DIR / "INDEX.json").read_text())}
     digest = sha256_file(path)
     if digest != index[path.name]["packaged_sha256"]:
         raise RuntimeError(f"Checksum mismatch: {path.name}")
-    from .pickle_scan import check
-    check(path)  # no code-executing imports in the pickle
     policy, saved = load_policy(path)
     if not saved["compatibility"]["ok"]:
         raise RuntimeError(f"{path.name}: {saved['compatibility']['blocking']}")
