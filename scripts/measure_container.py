@@ -15,7 +15,8 @@ import urllib.error
 import urllib.request
 
 PORT, NAME = 8633, "guardianswarm-measure"
-PATHS = ["/", "/api/evaluation", "/api/models", "/api/runs/ippo-250k", "/api/replays", "/api/environment", "/api/lab_policies"]
+PATHS = ["/", "/api/evaluation", "/api/models", "/api/runs/ippo-250k", "/api/replays", "/api/environment", "/api/lab",
+         "/api/lab_policies", "/api/reproduction", "/api/export/evaluation.csv", "/api/export/mansac-250k.updates.csv"]
 
 
 def docker(*args):
@@ -52,7 +53,7 @@ def main():
         paths = PATHS + [f"/api/replays/{replay}"]
         time.sleep(5)
         idle = [stats() for _ in range(3)]
-        latencies, errors, stop = [], [0], time.monotonic() + a.seconds
+        latencies, errors, stop = [], {}, time.monotonic() + a.seconds
 
         def client(k):
             i = k
@@ -64,8 +65,9 @@ def main():
                     with urllib.request.urlopen(urllib.request.Request(url, headers={"Accept-Encoding": "gzip"}), timeout=10) as r:
                         r.read()
                     latencies.append(time.monotonic() - t)
-                except Exception:
-                    errors[0] += 1
+                except Exception as e:  # noqa: BLE001 - every failure is counted by kind
+                    kind = f"HTTP {e.code}" if isinstance(e, urllib.error.HTTPError) else type(getattr(e, "reason", e)).__name__
+                    errors[kind] = errors.get(kind, 0) + 1
 
         threads = [threading.Thread(target=client, args=(k,)) for k in range(a.clients)]
         for t in threads:
@@ -81,7 +83,7 @@ def main():
             image=a.image, image_mb=round(int(docker("image", "inspect", a.image, "--format", "{{.Size}}")) / 1e6),
             limits="160 MiB, 0.5 CPU", startup_seconds=round(startup, 2),
             idle_mib=round(max(m for m, _ in idle), 1), idle_cpu_percent=round(max(c for _, c in idle), 1),
-            load_clients=a.clients, load_seconds=a.seconds, requests=len(latencies), errors=errors[0],
+            load_clients=a.clients, load_seconds=a.seconds, requests=len(latencies), errors=sum(errors.values()), error_kinds=errors,
             requests_per_second=round(len(latencies) / a.seconds, 1),
             latency_ms=dict(p50=round(q[49] * 1000), p95=round(q[94] * 1000), p99=round(q[98] * 1000)),
             peak_mib=round(max(m for m, _ in peak), 1), peak_cpu_percent=round(max(c for _, c in peak), 1),
