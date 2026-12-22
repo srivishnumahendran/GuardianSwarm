@@ -1,5 +1,5 @@
 import { Download } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { LineChart, smooth, type Band, type Series } from '../components/LineChart';
 import { Empty, Failure, Help, Load, Loading, PageHead, Range, Section, Select } from '../components/ui';
@@ -24,14 +24,23 @@ export default function Analytics() {
 function Workspace({ runs }: { runs: RunSummary[] }) {
   const [params, setParams] = useSearchParams();
   const known = (params.get('runs') ?? '').split(',').filter((id) => runs.some((r) => r.id === id));
-  const chosen = params.has('runs') ? known : runs.filter((r) => r.family === 'curriculum-250k').map((r) => r.id);
+  const fromUrl = params.has('runs') ? known : runs.filter((r) => r.family === 'curriculum-250k').map((r) => r.id);
+  // The router applies URL changes as a transition, which would leave a ticked box unticked until the charts
+  // re-render. Keep the choice locally so the box responds at once; follow the URL when it changes elsewhere.
+  const [chosen, setChosen] = useState(fromUrl);
+  const urlKey = fromUrl.join();
+  useEffect(() => setChosen(urlKey ? urlKey.split(',') : []), [urlKey]);
   // Six fixed hooks: one per packaged run, loaded only when selected.
   const detail = [0, 1, 2, 3, 4, 5].map((i) => useApi<RunDetail>(runs[i] && chosen.includes(runs[i].id) ? `runs/${runs[i].id}` : null));
   const open = runs.map((r, i) => ({ r, d: detail[i] })).filter(({ r }) => chosen.includes(r.id));
   const ready = open.flatMap(({ d }) => (d.data ? [d.data] : []));
   const failed = open.find(({ d }) => d.error);
   const [window, setWindow] = useState(15), [loss, setLoss] = useState('policy_loss'), [episode, setEpisode] = useState('episode_return'), [val, setVal] = useState('weighted_protection_score');
-  const toggle = (id: string) => setParams((p) => { p.set('runs', (chosen.includes(id) ? chosen.filter((c) => c !== id) : [...chosen, id]).join(',')); return p; }, { replace: true });
+  const toggle = (id: string) => {
+    const next = chosen.includes(id) ? chosen.filter((c) => c !== id) : [...chosen, id];
+    setChosen(next);
+    setParams((p) => { p.set('runs', next.join(',')); return p; }, { replace: true });
+  };
 
   const color = (s: RunSummary) => ALGO_COLOR[s.algorithm];
   const label = (s: RunSummary) => `${ALGORITHMS[s.algorithm]} ${s.family === 'curriculum-250k' ? '250k' : '12k'}`;
