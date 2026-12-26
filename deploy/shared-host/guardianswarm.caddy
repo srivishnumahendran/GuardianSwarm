@@ -1,0 +1,8 @@
+	# ---- GuardianSwarm: separate Compose project in /opt/guardianswarm, served at /guardianswarm/ ----
+	# The prefix is NOT stripped: the app is built for it and sets its own security headers.
+	redir /guardianswarm /guardianswarm/ 308
+	handle /guardianswarm/* {
+		header -Server
+		reverse_proxy guardianswarm:8600
+	}
+	# ---- end GuardianSwarm ----

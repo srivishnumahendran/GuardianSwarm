@@ -1,0 +1,56 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/ibm-plex-sans';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+@import '@fontsource/ibm-plex-mono/latin-500.css';
+
+@custom-variant dark (&:where([data-theme='dark'] *));
+
+:root {
+  color-scheme: light;
+  --bg: #f4f5f3; --panel: #ffffff; --raised: #ebeeea; --line: #d8ddd8; --ink: #151b1d; --muted: #566165;
+  --accent: #0a6e60; --grid: #e6e9e5;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17;
+  --good: #0aac23; --warn: #fbb315; --serious: #f18a59; --bad: #dc3c3d; --neutral: #a9b2b3;
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0e1214; --panel: #151a1d; --raised: #1e2529; --line: #2b3439; --ink: #e8edec; --muted: #9aa6a9;
+  --accent: #4fd0b8; --grid: #232b2f;
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23;
+  --neutral: #6b777b;
+}
+@theme inline {
+  --color-bg: var(--bg); --color-panel: var(--panel); --color-raised: var(--raised); --color-line: var(--line);
+  --color-ink: var(--ink); --color-muted: var(--muted); --color-accent: var(--accent);
+  --font-sans: 'IBM Plex Sans Variable', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+@layer base {
+  html { background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: 15px; -webkit-font-smoothing: antialiased; }
+  body { min-height: 100dvh; }
+  h1 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); line-height: 1.12; letter-spacing: -0.022em; font-weight: 600; text-wrap: balance; }
+  h2 { font-size: 1.3rem; line-height: 1.25; letter-spacing: -0.012em; font-weight: 600; text-wrap: balance; }
+  h3 { font-size: 1rem; font-weight: 600; }
+  p { text-wrap: pretty; }
+  button, select, input[type='range'], input[type='checkbox'], summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: 0.45; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  input[type='range'], input[type='checkbox'] { accent-color: var(--accent); }
+  table { font-variant-numeric: tabular-nums; }
+}
+@layer components {
+  .btn { @apply inline-flex min-h-9 items-center justify-center gap-2 rounded-md border border-line bg-panel px-3 text-sm font-medium transition-colors hover:bg-raised; }
+  .btn-primary { @apply border-transparent bg-ink text-bg hover:bg-ink/85; }
+  .btn[aria-pressed='true'] { @apply border-ink bg-ink text-bg; }
+  .field { @apply min-h-9 w-full rounded-md border border-line bg-panel px-2.5 text-sm; }
+  .panel { @apply rounded-lg border border-line bg-panel; }
+  .prose-body { @apply max-w-[68ch] leading-relaxed text-muted; }
+  .overflow-x-auto, .overflow-auto { position: relative; } /* contains visually hidden labels */
+  .data { @apply w-full border-collapse text-left text-sm; }
+  .data th { @apply border-b border-line px-3 py-2 font-medium whitespace-nowrap text-muted; }
+  .data td:first-child { @apply min-w-32; }
+  .data td { @apply border-b border-line/60 px-3 py-2 align-top; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

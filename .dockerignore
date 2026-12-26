@@ -1,0 +1,14 @@
+# Allow-list: nothing enters an image unless it is named here.
+*
+!requirements.txt
+!requirements-server.lock.txt
+!server
+!data/studio
+!web
+web/node_modules
+web/dist
+web/e2e
+web/test-results
+web/playwright-report
+**/__pycache__
+**/.DS_Store

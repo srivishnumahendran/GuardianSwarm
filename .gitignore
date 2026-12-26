@@ -1,0 +1,20 @@
+# Private originals and provenance archive (never published)
+private/
+# Model weights: kept locally until publication permission is confirmed (docs/PUBLICATION.md).
+# Hashes are tracked in checkpoints/INDEX.json and PACKAGE_MANIFEST.json.
+*.pt
+results/
+verification/
+outputs/
+__pycache__/
+.pytest_cache/
+.venv/
+node_modules/
+web/dist/
+web/test-results/
+web/playwright-report/
+*.tsbuildinfo
+.env
+.DS_Store
+# Written by an editor extension, not part of this project
+.github/modernize/

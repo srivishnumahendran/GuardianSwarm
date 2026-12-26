@@ -1,0 +1,24 @@
+{
+ "image": "guardianswarm:d6cb92bc2e16",
+ "image_mb": 218,
+ "limits": "160 MiB, 0.5 CPU",
+ "startup_seconds": 3.26,
+ "idle_mib": 38.4,
+ "idle_cpu_percent": 0.2,
+ "load_clients": 16,
+ "load_seconds": 30,
+ "requests": 5892,
+ "errors": 0,
+ "error_kinds": {},
+ "requests_per_second": 196.4,
+ "latency_ms": {
+  "p50": 84,
+  "p95": 174,
+  "p99": 197
+ },
+ "peak_mib": 51.5,
+ "peak_cpu_percent": 53.9,
+ "mib_after_load": 39.2,
+ "restarts": 0,
+ "oom_killed": false
+}

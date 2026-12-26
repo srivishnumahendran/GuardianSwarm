@@ -1,0 +1,36 @@
+# GuardianSwarm on the shared Lightsail instance, served at https://<ip>/guardianswarm/ by the instance's Caddy.
+# A SEPARATE Compose project (/opt/guardianswarm) with its own image. It publishes no port: it joins the
+# existing proxy network so that Caddy can reach it as guardianswarm:8600. It needs no secrets.
+#   .env: GUARDIANSWARM_TAG   (Compose interpolation only)
+name: guardianswarm
+
+services:
+  guardianswarm:
+    image: guardianswarm:${GUARDIANSWARM_TAG:?set GUARDIANSWARM_TAG in .env}
+    restart: unless-stopped
+    environment:
+      GS_RATE_PER_MINUTE: "240"
+      # Only Caddy can reach this unpublished port, and it overwrites any X-Forwarded-For a client sends.
+      FORWARDED_ALLOW_IPS: "*"
+    networks:
+      tracelens_default:
+        aliases: [guardianswarm]
+    read_only: true
+    tmpfs: ["/tmp:size=8m"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    # If memory runs short, the kernel stops this app before the others.
+    oom_score_adj: 700
+    deploy:
+      resources:
+        limits:
+          memory: 160m
+          cpus: "0.5"
+          pids: 64
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "3" }
+
+networks:
+  tracelens_default:
+    external: true
